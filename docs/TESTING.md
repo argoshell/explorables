@@ -18,3 +18,12 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - 20 tests pass; typecheck, lint and build are clean; the example page is not in the site's build.
 - Browser check of the home and example pages: nothing reported at 1x. At 4x throttle, one or two tasks of 71 to 83 ms while loading, none after.
 - By hand on an emulated phone in dark mode: predict, pause, reset, the tap slider, the goal, and progress on the home page.
+
+## `frictionless-slope`, 2026-12-22
+
+- 36 tests pass in all. The page's formulas are checked against a step-by-step simulation from the forces, and each claim in the text about
+  the figures has a test.
+- Browser check: nothing reported at 1x; at 4x throttle, one or two tasks of 81 to 100 ms while loading, none after.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached, the ball timed by hand (keyboard; mouse on desktop only), early
+  release, the blind-spot figure with and without taps, a shared sandbox link opening at the sandbox. No console errors.
+- Not tested: whether a real eye loses the dot at the distance given (only the geometry is), and holding the water button by touch on a real phone.

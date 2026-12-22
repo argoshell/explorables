@@ -23,6 +23,11 @@ const example: Explorable = {
 };
 
 export const explorables: Explorable[] = [
+  {
+    id: 'frictionless-slope', title: 'The frictionless slope', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'Galileo\'s law describes a slope that nobody has ever seen. So what is it about?',
+    load: () => import('./frictionless-slope/FrictionlessSlope').then((m) => m.FrictionlessSlope),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

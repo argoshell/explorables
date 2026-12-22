@@ -7,7 +7,8 @@
 
 ## Next
 
-- A series on *The Blind Spot*, one page at a time: outline and proposals in `docs/blind-spot.md`. Page 1 waits for Jason's review.
+- A series on *The Blind Spot*, one page at a time: outline and proposals in `docs/blind-spot.md`. Page 1 is built, not pushed, and waits for
+  Jason's review. Page 2 (temperature) is next to workshop.
 - Move the repository to jasonayoder: transfer it (Settings, Transfer ownership), accept as jasonayoder, check that argoshell can still push
   and that Pages is still on with source GitHub Actions. Then replace `argoshell` in the addresses in `src/ui/Feedback.tsx`, `README.md`,
   `CLAUDE.md` and `.github/ISSUE_TEMPLATE/`, and push. GitHub redirects the old repository address but not the old site address, so links
@@ -17,3 +18,4 @@
 
 | id | status | notes |
 | --- | --- | --- |
+| `frictionless-slope` | draft, not pushed | The Blind Spot, page 1 |

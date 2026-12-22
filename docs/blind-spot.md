@@ -11,7 +11,8 @@ book's order, one page at a time, each workshopped with Jason before it is built
 - We have not read the book. Pages must cite the essay or interview for the authors' views, and never say "the book says" beyond its contents list.
 - Chapter titles come from a search summary of the publisher's contents list: check them against the publisher's page before publishing.
 - Critics to read before writing the tests: A. Potochnik, *Public Understanding of Science* (2025), https://doi.org/10.1177/09636625241294089;
-  M. Segall, https://footnotes2plato.com/2024/06/21/review-of-the-blind-spot-why-science-cannot-ignore-human-experience/. Seen only in search summaries so far.
+  M. Segall, https://footnotes2plato.com/2024/06/21/review-of-the-blind-spot-why-science-cannot-ignore-human-experience/. Segall's
+  has been read; Potochnik's is paywalled and has not.
 
 ## Pages (all proposals)
 
@@ -27,7 +28,18 @@ book's order, one page at a time, each workshopped with Jason before it is built
 | 8 | 8 Consciousness | Experience before subject and object; the hard problem | essay: good |
 | 9 | 9 Earth | not worked out | interview: brief |
 
-## Page 1, proposal
+## Page 1, built 2026-12-22 as `frictionless-slope`
+
+Built to the proposal below, with one objection added (two kinds of "no friction"), and the reader left undecided (Jason's choice).
+
+- Read directly: the essay, the interview, Galileo's Third and Fourth Days (Crew and de Salvio), the Stanford Encyclopedia entries on models
+  and on Husserl, and Ling and others (2021) for the size of the blind spot.
+- Not read, and listed only as further reading: the book, McMullin (1985), Settle (1961), Potochnik (2017).
+- Potochnik's review of the book is behind a paywall, so the page doesn't rely on it. Someone with access should check whether it raises an
+  objection the page misses.
+- The authors don't say that idealizing is wrong, or that working scientists are the ones who forget. Keep both when editing the text.
+
+### The proposal
 
 Question: Galileo's law describes a slope with no friction. Nobody has ever seen one. So what is the law about?
 

@@ -8,6 +8,7 @@
 - 2026-12-22: the first explorables are a series on *The Blind Spot* (Frank, Gleiser and Thompson, 2024): "It can be a whole series of all of
   these, we can workshop then one at a time in the order presented by the book". Stance: present the argument, then test it. Text: the
   authors' essay (their Aeon essay), not the book.
+- 2026-12-22: page 1 of the series: "Frictionless slope is good, leave the reader undecided, build it".
 
 ## Choices made for him, not yet reviewed
 
@@ -19,3 +20,9 @@
   random number generator (his C++ has no license). `Rng` here is a new one, so seeds don't give the same numbers as on that site.
 - 2026-12-22: feedback goes to GitHub issues only. BBE-web-education also shows an email address; this site doesn't.
 - 2026-12-22: new pages carry a "Draft" mark until Jason has reviewed them.
+- 2026-12-22, page 1 (`frictionless-slope`): the title; the reader times the ball by hand, holding a button that runs water into a glass, as
+  Galileo did; the prediction question comes before that figure, so the figure doesn't give it away.
+- 2026-12-22, page 1: an objection that is ours, not the authors' or a critic's: "no friction" is two ideals. With no rolling resistance the
+  ball rolls; with no grip it slides and arrives 15% sooner. The page gives it to both sides.
+- 2026-12-22, page 1: the closing question has three answers, none marked right, each with its best case and a harder question.
+- 2026-12-22, page 1: the numbers for resistance, its spread and the timing error are ours; Galileo gives none. A cubit is 0.58 m.
