@@ -1,0 +1,20 @@
+# Testing
+
+## What runs
+
+- `npm test`: the kit (`tests/kit.test.ts`, with a case for every job), the deterministic math, the catalog, and each page's claims
+  (`tests/<id>.test.ts`). `tests/catalog.test.ts` also checks every page for the rules a program can check: it loads, lists its sources,
+  never names a panel by its position, never uses `Math.random`.
+- `npm run check`: every page in Chrome at 1280 and 390 px: console errors, sideways overflow, scrubbable numbers that don't change, and
+  long tasks (> 50 ms) while scrolling and changing numbers; with `--throttle 4` for a mid-range phone. Screenshots go in `shots/`. It needs
+  a preview running (Vite allows one per project): `npm run preview:example` with `--url http://localhost:4174/`, or
+  `npm run build && npm run preview`.
+- GitHub runs lint, tests and the build on every push. A push to `main` deploys only if they pass. The browser check is local only.
+
+Still by hand: reaching each goal in a browser, dark mode, and looking at the screenshots.
+
+## Baseline, 2026-12-22
+
+- 20 tests pass; typecheck, lint and build are clean; the example page is not in the site's build.
+- Browser check of the home and example pages: nothing reported at 1x. At 4x throttle, one or two tasks of 71 to 83 ms while loading, none after.
+- By hand on an emulated phone in dark mode: predict, pause, reset, the tap slider, the goal, and progress on the home page.

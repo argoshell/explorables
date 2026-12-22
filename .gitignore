@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-example/
+shots/
+reference/
+scripts/.*.tmp.*
+*.local
+.DS_Store
+.claude/

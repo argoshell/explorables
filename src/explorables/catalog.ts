@@ -1,0 +1,29 @@
+// Every explorable on the site, in the order the home page shows them. Adding one here is all the registration it needs.
+
+import type { ComponentType } from 'react';
+
+export interface Explorable {
+  /** Its folder under src/explorables/ and its address, #/explore/<id>. Lowercase words with hyphens; never change it once published. */
+  id: string;
+  /** Concept first, in a few words. */
+  title: string;
+  /** The question or idea in plain words. *Asterisks* mark italics. */
+  subtitle: string;
+  /** The work it follows, if there is one: "after Author (year)". */
+  source?: string;
+  /** Not yet reviewed: marked as a draft on the page and the home page. */
+  draft?: boolean;
+  load: () => Promise<ComponentType>;
+}
+
+/** A small worked example of the kit, to copy from. It is in `npm run dev` and `npm run preview:example`, never on the site. */
+const example: Explorable = {
+  id: 'example', title: 'A cooling cup', subtitle: 'How long does tea stay hot, and what decides it?', source: 'example of the kit', draft: true,
+  load: () => import('./_example/Example').then((m) => m.Example),
+};
+
+export const explorables: Explorable[] = [
+  ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
+];
+
+export const explorableById = (id: string) => explorables.find((e) => e.id === id);

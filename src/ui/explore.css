@@ -1,0 +1,191 @@
+/* Explorable explanations: a reading layout. */
+
+.xp {
+  display: grid; grid-template-columns: 210px minmax(0, 740px); gap: 48px; justify-content: center;
+  padding: 28px 16px 120px;
+}
+@media (max-width: 1080px) { .xp { grid-template-columns: minmax(0, 740px); } .xp-toc { display: none; } }
+
+.xp-toc { position: sticky; top: 72px; align-self: start; font-size: 13px; }
+.xp-toc ol { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.xp-toc button {
+  display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0;
+  padding: 5px 8px; border-radius: 6px; color: var(--text-secondary); cursor: pointer; line-height: 1.3;
+}
+.xp-toc button:hover { background: var(--surface-2); }
+.xp-toc button.on { color: var(--text-primary); background: var(--surface-2); font-weight: 600; }
+.xp-toc-n { color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 12px; }
+.xp-back { font-size: 13px; text-decoration: none; }
+
+.xp-article { font-size: 17px; line-height: 1.65; color: var(--text-primary); min-width: 0; }
+.xp-article p { margin: 0 0 1em; }
+.xp-article ul, .xp-article ol { margin: 0 0 1em; padding-left: 1.3em; }
+.xp-article li { margin-bottom: 0.3em; }
+.xp-head { margin-bottom: 28px; }
+.xp-head h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; margin-top: 6px; }
+.xp-article .xp-subtitle { font-size: 19px; line-height: 1.45; color: var(--text-secondary); max-width: 640px; margin: 10px 0 0; }
+.xp-article .xp-sources { font-size: 14px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 1em; }
+.xp-article .xp-sources-head { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--text-muted); margin: 0 0 0.4em; }
+.xp-article .xp-sources ul { list-style: none; padding-left: 0; margin: 0 0 1em; }
+.xp-article .xp-sources li { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.4em; overflow-wrap: anywhere; }
+.xp-article .xp-sources p:not(.xp-sources-head) { margin: 0 0 0.6em; }
+.xp-draft { display: inline-block; margin-right: 8px; padding: 1px 6px; border: 1px dashed var(--series-2); border-radius: 4px; color: var(--series-2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+.xp-draft-note { font-size: 14px; color: var(--text-muted); margin: 0.4em 0 0; }
+.xp-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; }
+.xp-lede { font-size: 19px; color: var(--text-secondary); }
+
+.xp-end { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+.xp-article .xp-next {
+  display: flex; flex-direction: column; gap: 4px; align-self: stretch; padding: 16px 20px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; color: var(--text-primary);
+}
+.xp-article .xp-next:hover { border-color: var(--accent); }
+.xp-next-k { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--accent); }
+.xp-next-title { font-size: 21px; font-weight: 600; line-height: 1.25; }
+.xp-next-sub { font-size: 15px; line-height: 1.45; color: var(--text-secondary); }
+.xp-article .xp-end-also { font-size: 15px; color: var(--text-secondary); margin: 0; }
+.xp-end-back { font-size: 15px; text-decoration: none; }
+
+.xp-section { padding-top: 28px; scroll-margin-top: 64px; }
+.xp-section h2 { font-size: 24px; line-height: 1.25; margin: 0 0 14px; display: flex; gap: 12px; align-items: baseline; }
+.xp-section-n {
+  font-size: 13px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 50%;
+  width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  transform: translateY(-3px);
+}
+.xp-section h3 { font-size: 17px; color: var(--text-primary); margin: 22px 0 8px; }
+
+/* Equations: symbols share colors with the figures */
+.xp-eq {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif; font-size: 21px;
+  text-align: center; margin: 18px 0 22px; overflow-x: auto; white-space: nowrap;
+}
+.xp-sym { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-style: italic; font-weight: 600; }
+
+/* Scrubbable numbers */
+.xp-scrub {
+  color: var(--accent); border-bottom: 1.5px dashed var(--accent); cursor: ew-resize; padding: 0 3px; margin: 0 1px;
+  user-select: none; touch-action: pan-y; font-weight: 600; border-radius: 3px 3px 0 0; white-space: nowrap;
+}
+.xp-scrub:hover, .xp-scrub:focus-visible { background: var(--stance); outline: none; }
+.xp-scrub.open { background: var(--stance); }
+/* Touch screens: a tappable pill with a slider mark */
+@media (pointer: coarse) {
+  .xp-scrub { background: var(--stance); border-radius: 6px; padding: 1px 6px; border-bottom-style: solid; }
+  .xp-scrub::after { content: '↔'; font-size: 0.75em; margin-left: 3px; opacity: 0.7; font-weight: 400; }
+}
+.xp-pop {
+  position: fixed; z-index: 50; width: 280px; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); font-size: 14px;
+}
+.xp-pop-head { display: flex; justify-content: space-between; color: var(--text-secondary); margin-bottom: 6px; }
+.xp-pop-head b { color: var(--text-primary); }
+.xp-pop-row { display: flex; align-items: center; gap: 8px; }
+.xp-pop-row input[type='range'] { flex: 1; accent-color: var(--accent); height: 32px; }
+.xp-pop-row .btn { width: 36px; height: 36px; font-size: 18px; padding: 0; flex: none; }
+.xp-pop-range { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* Inline actions in the prose */
+.xp-act {
+  font: inherit; color: var(--accent); background: var(--stance); border: 0; border-radius: 4px; padding: 0 5px;
+  cursor: pointer; font-weight: 600;
+}
+.xp-act:hover { text-decoration: underline; }
+
+/* Figures */
+.xp-fig {
+  margin: 22px 0 28px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; font-size: 14px; line-height: 1.45;
+}
+/* A wide figure reaches into the contents rail's column: paint it over the sticky rail's highlighted row */
+@media (min-width: 1240px) { .xp-fig.wide { margin-left: -90px; margin-right: -90px; position: relative; z-index: 1; } }
+.xp-fig figcaption { color: var(--text-secondary); font-size: 13.5px; margin-top: 10px; }
+.xp-fig-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.xp-fig-grid.side { grid-template-columns: 230px minmax(0, 1fr); }
+.xp-fig-grid.side-wide { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); }
+@media (max-width: 640px) { .xp-fig-grid, .xp-fig-grid.side, .xp-fig-grid.side-wide { grid-template-columns: minmax(0, 1fr); } }
+.xp-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+.xp-readout { font-size: 14px; color: var(--text-secondary); }
+.xp-readout b { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.xp-hold { touch-action: none; user-select: none; }
+.xp-hold.xp-held { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.xp-canvas-hint { font-size: 12px; color: var(--text-muted); }
+
+/* Predict, then reveal */
+.xp-predict { border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; padding: 12px 14px; margin: 18px 0 22px; }
+.xp-predict-q { font-weight: 600; }
+.xp-predict-opts { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+.xp-predict-opts .btn { font-size: 15px; padding: 5px 12px; white-space: normal; text-align: left; }
+.xp-predict-opts .btn.xp-right { border-color: var(--series-3); box-shadow: inset 0 0 0 1px var(--series-3); }
+.xp-predict-opts .btn.xp-wrong { border-color: var(--series-2); box-shadow: inset 0 0 0 1px var(--series-2); }
+.xp-predict-a { margin-top: 10px; }
+.xp-predict .xp-kicker { color: var(--accent); margin-right: 6px; }
+
+/* Goals for puzzles */
+.xp-goal { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); margin: 14px 0; }
+.xp-goal-mark { font-weight: 700; color: var(--text-muted); }
+.xp-goal.done { background: color-mix(in srgb, var(--series-3) 14%, transparent); }
+.xp-goal.done .xp-goal-mark { color: var(--series-3); }
+.xp-hint-btn {
+  font: inherit; font-size: 13px; line-height: 1.5; margin-left: 4px; padding: 0 10px; cursor: pointer;
+  color: var(--accent); background: none; border: 1px solid var(--border); border-radius: 999px;
+}
+.xp-hint-btn:hover { border-color: var(--accent); }
+.xp-hint { display: block; margin-top: 6px; font-size: 15px; color: var(--text-secondary); }
+
+/* Asides */
+.xp-aside { border: 1px solid var(--border); border-radius: 8px; margin: 18px 0; background: var(--surface-1); }
+.xp-aside summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 15px; }
+.xp-aside-body { padding: 0 14px 12px; font-size: 15.5px; }
+
+.xp-summary { background: var(--surface-2); border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+.xp-summary h3 { margin-top: 0 !important; }
+
+/* Explorables home */
+.xh { max-width: 1240px; margin: 0 auto; padding: 36px 16px 80px; }
+.xh-hero h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.01em; max-width: 760px; }
+.xh-hero p { font-size: 18px; line-height: 1.6; color: var(--text-secondary); max-width: 720px; margin: 12px 0 0; }
+.xh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 30px; }
+.xh-card {
+  display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; color: inherit; text-decoration: none; min-height: 210px;
+}
+.xh-card.ready:hover { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.xh-card h2 { font-size: 18px; }
+.xh-card .q { font-size: 15px; line-height: 1.5; color: var(--text-secondary); flex: 1; }
+.xh-card .meta { display: flex; gap: 10px; align-items: center; font-size: 13px; flex-wrap: wrap; }
+.xh-badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); }
+.xh-badge.ready { background: var(--stance); color: var(--accent); }
+.xh-step { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.xh-card .art { height: 64px; }
+.xh-section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 40px 0 0; }
+
+.xp-panel-title { font-size: 14px !important; color: var(--text-primary) !important; margin: 0 0 4px !important; text-align: center; }
+.xp-footnotes { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 8px; font-size: 14px; color: var(--text-secondary); }
+.xp-fn { font-size: 0.7em; vertical-align: super; line-height: 1; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 3px; font-weight: 700; }
+
+/* A panel's own caption: directly under the plot it describes and changes */
+.xp-panel-caption { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: 13px; color: var(--text-secondary); }
+.xp-panel-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.xp-panel-controls .chip { font-size: 13px; color: var(--text-primary); }
+
+/* Comparison tables in the prose */
+.xp-table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+.xp-table { border-collapse: collapse; font-size: 14px; line-height: 1.45; min-width: 560px; }
+.xp-table th, .xp-table td { border-top: 1px solid var(--border); padding: 8px 10px; vertical-align: top; text-align: left; }
+.xp-table thead th { border-top: 0; font-size: 13px; color: var(--text-secondary); }
+.xp-table tbody th { font-size: 13px; color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+/* Long equations wrap on phones instead of running off the screen */
+@media (max-width: 640px) { .xp-eq { font-size: 17px; white-space: normal; overflow-wrap: anywhere; } }
+
+/* Line legends under plots */
+.xp-legend { display: inline-flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+.xp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.xp-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 1px; }
+
+/* A chosen option among small toggle buttons in a figure */
+.xp-fig .btn.small[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); color: var(--text-primary); }
+
+/* A jump within the page that reads as a link (an href would replace the route in the address) */
+.xp-link { background: none; border: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
