@@ -5,6 +5,9 @@
 - 2026-12-22: "I want to create some more one-off explorables on a separate site from the bbe web apps, but using the same rules and
   principles", in a repository under the jasonayoder account, published with GitHub Pages.
 - 2026-12-22: "Go ahead and make it accessible from argoshell and we can move it later to jasonayoder. Push it and activate githubpages".
+- 2026-12-22: the first explorables are a series on *The Blind Spot* (Frank, Gleiser and Thompson, 2024): "It can be a whole series of all of
+  these, we can workshop then one at a time in the order presented by the book". Stance: present the argument, then test it. Text: the
+  authors' essay (their Aeon essay), not the book.
 
 ## Choices made for him, not yet reviewed
 
