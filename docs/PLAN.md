@@ -7,7 +7,7 @@
 
 ## Next
 
-- A series on *The Blind Spot*, one page at a time: outline and proposals in `docs/blind-spot.md`. Page 1 is built, not pushed, and waits for
+- A series on *The Blind Spot*, one page at a time: outline and proposals in `docs/blind-spot.md`. Page 1 is live as a draft and waits for
   Jason's review. Page 2 (temperature) is next to workshop.
 - Move the repository to jasonayoder: transfer it (Settings, Transfer ownership), accept as jasonayoder, check that argoshell can still push
   and that Pages is still on with source GitHub Actions. Then replace `argoshell` in the addresses in `src/ui/Feedback.tsx`, `README.md`,
@@ -18,4 +18,4 @@
 
 | id | status | notes |
 | --- | --- | --- |
-| `frictionless-slope` | draft, not pushed | The Blind Spot, page 1 |
+| `frictionless-slope` | draft, live since 2026-12-22 | The Blind Spot, page 1 |
