@@ -8,6 +8,10 @@
 ## Next
 
 - The first explorable. Topic not chosen yet.
+- Move the repository to jasonayoder: transfer it (Settings, Transfer ownership), accept as jasonayoder, check that argoshell can still push
+  and that Pages is still on with source GitHub Actions. Then replace `argoshell` in the addresses in `src/ui/Feedback.tsx`, `README.md`,
+  `CLAUDE.md` and `.github/ISSUE_TEMPLATE/`, and push. GitHub redirects the old repository address but not the old site address, so links
+  to pages shared before the move will break.
 
 ## Explorables
 

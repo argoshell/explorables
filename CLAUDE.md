@@ -1,7 +1,7 @@
 # explorables
 
 One-off explorable explanations: each page teaches one idea with figures the reader changes while reading. They share a
-kit and a set of rules, not a subject. Published at https://jasonayoder.github.io/explorables/.
+kit and a set of rules, not a subject. Published at https://argoshell.github.io/explorables/.
 
 The rules and the kit come from BBE-web-education (the "Evolutionary Agents" site), which keeps its own explorables.
 

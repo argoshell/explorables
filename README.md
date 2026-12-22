@@ -2,7 +2,7 @@
 
 One-off explorable explanations: each page takes one idea and builds it up a step at a time, with figures you change as you read.
 
-https://jasonayoder.github.io/explorables/
+https://argoshell.github.io/explorables/
 
 A static site: React, TypeScript and Vite, with no server.
 

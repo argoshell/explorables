@@ -7,7 +7,7 @@ body:
     attributes:
       label: Page
       description: The address of the page. It is filled in when you come from a feedback link on the site.
-      placeholder: https://jasonayoder.github.io/explorables/
+      placeholder: https://argoshell.github.io/explorables/
   - type: textarea
     id: claim
     attributes:

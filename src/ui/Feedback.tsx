@@ -3,7 +3,7 @@
 
 import type { ReactNode, SyntheticEvent } from 'react';
 
-const REPO_URL = 'https://github.com/jasonayoder/explorables';
+const REPO_URL = 'https://github.com/argoshell/explorables';
 
 /** The forms in .github/ISSUE_TEMPLATE; each has a field with the id `page`. */
 const FORMS = { problem: 'problem.yml', correction: 'correction.yml', idea: 'idea.yml' } as const;
