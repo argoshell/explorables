@@ -19,12 +19,12 @@ export function Smoothing() {
   const [rough, setRough] = useState(SMOOTH.start);
   const here = useMemo(() => runs({ ...SMOOTH, rough }, DISTANCES, 8, 4), [rough]);
   const whole = useMemo(() => runs({ ...SMOOTH, rough }, [BOARD], SMOOTH.n, SMOOTH.seed), [rough]);
-  const others = useMemo(() => LEVELS.flatMap((c) => runs({ ...SMOOTH, rough: c }, [BOARD], 8, 4).map((r): [number, number] => [c * 1000, r.t])), []);
+  const others = useMemo(() => LEVELS.flatMap((c) => runs({ ...SMOOTH, rough: c }, [BOARD], 8, 4).map((r): [number, number] => [c * 100, r.t])), []);
   const off = excess(rough), law = lawTime(BOARD, SMOOTH.height);
   return (
     <>
-      <Figure wide caption={<>The roughness is <Scrub label="roughness" value={rough * 1000} onChange={(v) => setRough(v / 1000)} min={SMOOTH.min * 1000} max={SMOOTH.max * 1000} step={1} />{' '}
-        thousandths. The slider stops at {SMOOTH.min * 1000}. Over {SMOOTH.n} runs down the whole board, the average time is <b className="num">{pct(off)}</b>{' '}
+      <Figure wide caption={<>The roughness is <Scrub label="roughness" value={rough * 100} onChange={(v) => setRough(v / 100)} min={SMOOTH.min * 100} max={SMOOTH.max * 100} step={0.1} unit="%" />.
+        The slider stops at {SMOOTH.min * 100}%. Over {SMOOTH.n} runs down the whole board, the average time is <b className="num">{pct(off)}</b>{' '}
         than the ideal.</>}>
         <div className="xp-fig-grid">
           <div>
@@ -37,11 +37,11 @@ export function Smoothing() {
           </div>
           <div>
             <h3 className="xp-panel-title">The whole board, at every roughness</h3>
-            <Plot xr={[0, 42]} yr={[3, 6]} xLabel="roughness (thousandths)" yLabel="time (seconds)" label="Time down the whole board, falling toward the ideal as roughness falls" deps={[whole, others, rough]}
+            <Plot xr={[0, 4.2]} yr={[3, 6]} xLabel="roughness (%)" yLabel="time (seconds)" label="Time down the whole board, falling toward the ideal as roughness falls" deps={[whole, others, rough]}
               draw={({ dots, curve, theme }) => {
-                curve(() => law, 0, 42, lawColor(theme), { dash: true });
+                curve(() => law, 0, 4.2, lawColor(theme), { dash: true });
                 dots(others, runColor(theme), { alpha: 0.3 });
-                dots(whole.map((r) => [rough * 1000, r.t]), runColor(theme), { alpha: 0.8 });
+                dots(whole.map((r) => [rough * 100, r.t]), runColor(theme), { alpha: 0.8 });
                 dots([[0, law]], lawColor(theme), { r: 6, ring: true });
               }} />
           </div>
@@ -120,22 +120,22 @@ export function Untried() {
 }
 
 export function Grip() {
-  const [grip, setGrip] = useState(80);
-  const need = gripNeeded(GRIP_HEIGHT) * 1000, t = gripTime(GRIP_HEIGHT, grip / 1000), roll = lawTime(BOARD, GRIP_HEIGHT);
+  const [grip, setGrip] = useState(8);
+  const need = gripNeeded(GRIP_HEIGHT) * 100, t = gripTime(GRIP_HEIGHT, grip / 100), roll = lawTime(BOARD, GRIP_HEIGHT);
   return (
     <>
-      <Figure caption={<>Nothing holds the ball back here. The surface's grip is <Scrub label="grip" value={grip} onChange={setGrip} min={0} max={100} step={1} /> thousandths.{' '}
+      <Figure caption={<>The end is raised by {GRIP_HEIGHT} cubits, and nothing holds the ball back. The surface's grip is <Scrub label="grip" value={grip} onChange={setGrip} min={0} max={10} step={0.1} unit="%" />.{' '}
         {grip >= need ? <>That is enough to turn the ball: it <b>rolls</b>, and arrives after <b className="num">{t.toFixed(2)} seconds</b>.</>
-          : grip > 0 ? <>That is too little to turn the ball fully: it <b>slips</b>, and arrives after <b className="num">{t.toFixed(2)} seconds</b>.</>
+          : grip > 0 ? <>Turning the ball fully takes about {Math.round(need)}% on this slope, so it <b>slips</b>, and arrives after <b className="num">{t.toFixed(2)} seconds</b>.</>
             : <>Nothing turns the ball: it <b>slides</b> without rolling, and arrives after <b className="num">{t.toFixed(2)} seconds</b>, {Math.round(100 * (1 - t / roll))}% sooner than the ball that rolls.</>}</>}>
         <h3 className="xp-panel-title">Two kinds of "no friction"</h3>
-        <Plot xr={[0, 100]} yr={[2.4, 3.8]} xLabel="grip (thousandths)" yLabel="time (seconds)" label="Time down the board against grip: flat while the ball rolls, shorter once it slips" deps={[grip]}
+        <Plot xr={[0, 10]} yr={[2.4, 3.8]} xLabel="grip (%)" yLabel="time (seconds)" label="Time down the board against grip: flat while the ball rolls, shorter once it slips" deps={[grip]}
           draw={({ ctx, dots, curve, theme, x, y }) => {
-            curve((g) => gripTime(GRIP_HEIGHT, g / 1000), 0, 100, lawColor(theme));
+            curve((g) => gripTime(GRIP_HEIGHT, g / 100), 0, 10, lawColor(theme));
             dots([[grip, t]], lawColor(theme), { r: 6, alpha: 1 });
             ctx.fillStyle = theme.text2; ctx.font = '13px system-ui, sans-serif'; ctx.textBaseline = 'alphabetic';
-            ctx.textAlign = 'center'; ctx.fillText('rolls', x(75), y(roll) - 10);
-            ctx.textAlign = 'left'; ctx.fillText('slips', x(27), y(gripTime(GRIP_HEIGHT, 0.027)) + 18);
+            ctx.textAlign = 'center'; ctx.fillText('rolls', x(7.5), y(roll) - 10);
+            ctx.textAlign = 'left'; ctx.fillText('slips', x(2.7), y(gripTime(GRIP_HEIGHT, 0.027)) + 18);
           }} />
       </Figure>
       <Goal done={grip === 0}>Take away all the grip.</Goal>
@@ -189,7 +189,7 @@ export function Sandbox() {
   };
   return (
     <Figure wide caption={<>Raise the end by <Scrub label="height" value={box.height} onChange={set('height')} min={1} max={6} step={0.5} unit=" cubits" />, with
-      roughness <Scrub label="roughness" value={box.rough * 1000} onChange={(v) => set('rough')(v / 1000)} min={0} max={40} step={1} /> thousandths and timing errors of
+      roughness <Scrub label="roughness" value={box.rough * 100} onChange={(v) => set('rough')(v / 100)} min={0} max={4} step={0.1} unit="%" /> and timing errors of
       about <Scrub label="timing error" value={box.timing} onChange={set('timing')} min={0} max={0.5} step={0.05} unit=" s" />. Roll <Scrub label="runs at each distance" value={box.n} onChange={set('n')} min={1} max={50} step={1} />{' '}
       balls over each distance. Down the whole board they take <b className="num">{pct(off)}</b> than the ideal on average. Here, unlike on any real board, the roughness can be 0.</>}>
       <div className="xp-fig-grid">

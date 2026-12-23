@@ -37,6 +37,9 @@ export const lawDistance = (t: number, height: number) => (rollAccel(height, 0) 
 
 /** The least grip (coefficient of friction) that makes a ball roll without slipping, when nothing else resists it. */
 export const gripNeeded = (height: number) => (2 / 7) * tanOf(height);
+/** How far (cubits) the end must be raised before something held by this share of the force pressing it on the board starts to move:
+ * a brick, for grip; a ball at rest, for rolling resistance. */
+export const startsAt = (share: number) => (BOARD * share) / Math.sqrt(1 + share * share);
 /** Seconds down the whole board for a ball with no rolling resistance on a surface with this much grip. */
 export const gripTime = (height: number, grip: number) =>
   grip >= gripNeeded(height) ? lawTime(BOARD, height) : timeAt(BOARD, G * (sinOf(height) - grip * cosOf(height)));

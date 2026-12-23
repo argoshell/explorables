@@ -10,6 +10,9 @@
   authors' essay (their Aeon essay), not the book.
 - 2026-12-22: page 1 of the series: "Frictionless slope is good, leave the reader undecided, build it".
 
+- 2026-12-23, on page 1: "Grip in thousands as a measurement is not clear to me, is that meant as edges?? Or sandpaper grit". Grip and roughness
+  are now percentages, each defined in the text by how far the board must be raised before something moves.
+
 ## Choices made for him, not yet reviewed
 
 - 2026-12-22: the name `explorables`, so the address is https://argoshell.github.io/explorables/.

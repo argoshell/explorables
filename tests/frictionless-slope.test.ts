@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   averages, BOARD, excess, FIRST, G, GRIP_HEIGHT, gripNeeded, gripTime, lawDistance, lawTime, mean, PARTS, rollAccel, rollTime, runs,
-  SMOOTH, smoothed, STRIP, UNTRIED,
+  SMOOTH, smoothed, startsAt, STRIP, UNTRIED,
 } from '../src/explorables/frictionless-slope/model';
 
 const dists = PARTS.map((p) => p * BOARD);
@@ -49,6 +49,19 @@ describe('the blind-spot strip', () => {
   });
   it('is 6 or 7 cm wide on a screen 60 cm away', () => {
     expect(60 * (Math.tan((19 * Math.PI) / 180) - Math.tan((13 * Math.PI) / 180))).toBeCloseTo(6.8, 1);
+  });
+});
+
+describe('what the percentages mean', () => {
+  it('4% roughness holds a ball until about half a cubit; 10% grip holds a brick until about 1.2; 0% holds nothing', () => {
+    expect(startsAt(0.04)).toBeCloseTo(0.5, 1);
+    expect(startsAt(0.1)).toBeCloseTo(1.2, 1);
+    expect(startsAt(0)).toBe(0);
+    expect(rollAccel(startsAt(0.04) - 0.01, 0.04)).toBe(0);
+    expect(rollAccel(startsAt(0.04) + 0.01, 0.04)).toBeGreaterThan(0);
+  });
+  it('turning the ball fully takes about 5% grip on the slope in the figure', () => {
+    expect(Math.round(gripNeeded(GRIP_HEIGHT) * 100)).toBe(5);
   });
 });
 

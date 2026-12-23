@@ -85,6 +85,8 @@ export function FrictionlessSlope() {
 
       <Section id="smooth" n={3} title="Smooth the board">
         <p>The runs are slower than they might be, because the board holds the ball back. So polish it, and roll again. And again.</p>
+        <p>Here <b>roughness</b> means how hard the board holds a rolling ball back, as a share of the force pressing the ball onto the board. At 4%, a ball wouldn't start to roll
+          until the end was raised by about half a cubit. At 0%, the slightest tilt would do.</p>
         <WhenNear minHeight={420}><Smoothing /></WhenNear>
         <Predict question="Suppose you could go on polishing for ever. Would the ball ever take exactly the ideal time?"
           options={[{ label: 'Yes, once the board is smooth enough' }, { label: 'No, but it would get as close as you like', correct: true }]}>
@@ -124,6 +126,8 @@ export function FrictionlessSlope() {
 
         <h3>Which ideal?</h3>
         <p>So far "no friction" has meant that nothing holds the ball back. But friction does a second job: it grips the ball and turns it. Take that away as well.</p>
+        <p><b>Grip</b> is the most the surface can drag on something before it slips, again as a share of the force pressing it onto the board. Think of a brick on the same board: with 10% grip,
+          it would stay put until the end was raised by about 1.2 cubits. With 0%, it would slide at the slightest tilt.</p>
         <WhenNear minHeight={400}><Grip /></WhenNear>
         <p>On a slope with truly no friction, a ball doesn't roll. It slides, and gets there sooner. The curve your runs were heading for was not the frictionless slope. It was a slope
           that grips the ball well enough to turn it, and doesn't hold it back at all.</p>
