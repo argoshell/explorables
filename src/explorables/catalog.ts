@@ -43,6 +43,11 @@ export const explorables: Explorable[] = [
     subtitle: 'Is an electron somewhere before it is found? Four stories fit the same dots.',
     load: () => import('./before-you-look/BeforeYouLook').then((m) => m.BeforeYouLook),
   },
+  {
+    id: 'fish-in-the-bowl', title: 'A fish in the bowl', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'Nobody can step outside the universe to look at it. What can we know of the whole?',
+    load: () => import('./fish-in-the-bowl/FishInTheBowl').then((m) => m.FishInTheBowl),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

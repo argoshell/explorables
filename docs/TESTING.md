@@ -45,3 +45,11 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - 7 tests: the trade between path and bands, dots landing with the stated chances, Bohm's velocity against the continuity equation, his paths against the
   wave's final odds, all 16 plans of the game (none beats 75%), and the 2015 measurement against 75% and the quantum limit.
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared bench opens at the bench. No console errors.
+
+## `fish-in-the-bowl`, 2026-12-23
+
+- 7 tests: the triangle's angles against area over radius squared, worlds recovered from their angles, which measurements can prove a world round, that
+  some round world always fits when a flat one does, the least size of our universe, and the lamp.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared world opens at the sandbox. No console errors.
+- The slowed-down check found a 65 ms hitch on the phone, in 6 runs out of 6: the first `toLocaleString` loads the browser's number formats. The page
+  now puts in its own commas, and 4 runs out of 4 were clean. Don't use `toLocaleString` in figures.

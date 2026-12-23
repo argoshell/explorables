@@ -125,6 +125,16 @@ Built to the plan below. Choices, not yet reviewed:
   mentioned. The replies for each side in the last part are ours.
 - Read in abstract only: Tonomura (1989), Hensen (2015). Englert (1996) and Philippidis (1979) are further reading, not read.
 
+## Page 5, built 2026-12-23 as `fish-in-the-bowl`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- Two halves that pull apart on purpose: the fish can prove its world round from inside (against the authors), but never flat and endless (for them).
+- The lamp that reads its own forecast is ours. Popper (1950) and Rummens and Cuypers (2010) discuss such predictors; known only by title.
+- The 1.6 trillion light years is our reckoning, from the Planck team's curvature (0.001 ± 0.002) and expansion rate, two errors down.
+- Comte's claim was read in his own French (Cours, volume 2, lesson 19).
+- Left out: Boltzmann brains, which the interview mentions, and inflation's detail. The page says little about how inflation leads to a multiverse.
+
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
 Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open

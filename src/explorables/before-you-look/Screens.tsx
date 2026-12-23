@@ -25,7 +25,7 @@ function Screen({ pts, label }: { pts: [number, number][]; label: string }) {
 
 export function OneAtATime() {
   const [n, setN] = useState(0);
-  const all = useMemo(() => land(3000, 1, 6, 4), []), pts = useMemo(() => all.slice(0, n), [all, n]);
+  const all = useMemo(() => land(3000, 1, 6, 4), []), pts = all.slice(0, n);
   const add = (k: number) => setN(Math.min(3000, n + k));
   return (
     <>
@@ -44,7 +44,7 @@ export function OneAtATime() {
 export function WhichPath() {
   const [right, setRight] = useState(50);
   const [seen, setSeen] = useState(false);
-  const clear = clearness(right / 100), pts = useMemo(() => land(1500, clear, 6, 9), [clear]);
+  const clear = clearness(right / 100), pts = land(1500, clear, 6, 9);
   const change = (v: number) => { setRight(v); if (v >= 93 && v < 100) setSeen(true); };
   return (
     <>
