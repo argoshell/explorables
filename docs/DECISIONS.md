@@ -1,7 +1,6 @@
 # Decisions
 
 ## Decided by Jason
-
 - 2026-12-22: "I want to create some more one-off explorables on a separate site from the bbe web apps, but using the same rules and
   principles", in a repository under the jasonayoder account, published with GitHub Pages.
 - 2026-12-22: "Go ahead and make it accessible from argoshell and we can move it later to jasonayoder. Push it and activate githubpages".
@@ -9,15 +8,12 @@
   these, we can workshop then one at a time in the order presented by the book". Stance: present the argument, then test it. Text: the
   authors' essay (their Aeon essay), not the book.
 - 2026-12-22: page 1 of the series: "Frictionless slope is good, leave the reader undecided, build it".
-
 - 2026-12-23, on page 1: "Grip in thousands as a measurement is not clear to me, is that meant as edges?? Or sandpaper grit". Grip and roughness
   are now percentages, each defined in the text by how far the board must be raised before something moves.
-
 - 2026-12-23: page 2 of the series: "Yes push it, and build the thermometer page". Then: "Build all the pages, I can review them after they are up".
   So pages 2 to 9 are built without workshopping each first, and each is pushed, marked Draft, once its checks pass.
 
 ## Choices made for him, not yet reviewed
-
 - 2026-12-22: the name `explorables`, so the address is https://argoshell.github.io/explorables/.
 - 2026-12-22: the repository is public (GitHub Pages needs that on a free account). It has no license file, like BBE-web-education.
 - 2026-12-22: one site for all the one-offs, with a home page of cards, rather than a site for each. Each page is a self-contained folder.

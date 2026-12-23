@@ -1,7 +1,8 @@
 # Series: The Blind Spot
 
 Follows A. Frank, M. Gleiser and E. Thompson, *The Blind Spot: Why Science Cannot Ignore Human Experience* (MIT Press, 2024), in the
-book's order, one page at a time, each workshopped with Jason before it is built. Each page presents the authors' argument fairly, then tests it.
+book's order. Page 1 was workshopped with Jason before it was built. From page 2 he asked for all the pages to be built and published as drafts, to
+review once they are up (2026-12-23). Each page presents the authors' argument fairly, then tests it.
 
 ## Sources, and what they cover
 
@@ -18,19 +19,19 @@ book's order, one page at a time, each workshopped with Jason before it is built
   M. Segall, https://footnotes2plato.com/2024/06/21/review-of-the-blind-spot-why-science-cannot-ignore-human-experience/. Segall's
   has been read; Potochnik's is paywalled and has not.
 
-## Pages (all proposals)
+## Pages
 
 | # | book | idea for the page | authors' text we have |
 | --- | --- | --- | --- |
 | 1 | Introduction; 1 The Surreptitious Substitution | The slope nobody has rolled a ball down: Galileo's frictionless plane | essay: good |
 | 2 | 2 The Ascending Spiral of Abstraction | From hot and cold hands to absolute temperature: proposal below | excerpt and interview: brief but direct |
-| 3 | 3 Time | Clock time and lived duration; Bergson and Einstein | essay: good |
+| 3 | 3 Time | Clock time and lived duration; Bergson and Einstein | essay, and Thompson's own essay on the debate (Aeon, 2024): good |
 | 4 | 4 Matter | Quantum measurement, and what each interpretation costs | essay: good |
 | 5 | 5 Cosmology | Describing a universe from inside it | essay and interview: good |
-| 6 | 6 Life | not worked out | thin |
-| 7 | 7 Cognition | not worked out | interview: brief |
+| 6 | 6 Life | A pattern that stays while its matter passes through | thin |
+| 7 | 7 Cognition | Is the world a model in the brain? Catching a ball without one | interview: brief |
 | 8 | 8 Consciousness | Experience before subject and object; the hard problem | essay: good |
-| 9 | 9 Earth | not worked out | interview: brief |
+| 9 | 9 Earth | Nature as a stock to manage, and a planet that regulates itself | interview: brief |
 
 ## Page 1, built 2026-12-22 as `frictionless-slope`
 
@@ -103,3 +104,29 @@ Sources so far:
 - Our own check from the density of water (Kell 1975, https://doi.org/10.1021/je60064a005; formula from memory, verify it): a water thermometer in
   glass that doesn't expand reads 6, 28 and 59 where Chang's table has 5, 26 and 57, and falls to -0.3 at 4 degrees.
 - Not known: how far the book's Chapter 2 follows this story. Thompson's précis of the book (2025, paywalled) cites Chang.
+
+## Page 3, built 2026-12-23 as `clock-time`
+
+Question: a clock counts moments, you live through them; which is time? Ten seconds by feel, a tune slowed until it falls apart (Bergson's example),
+two flashes and two twins, the authors' swap, then the test: the 1971 clock flights, where Bergson was wrong, and a film that may run backwards.
+
+- Read: the essay, Thompson's essay of 2024, Bergson's *Time and Free Will* in part, the Stanford entry on Bergson, and the abstracts of both Hafele
+  and Keating papers, which give the numbers.
+- Not read: *Duration and Simultaneity*, the book's chapter, Canales (2015).
+- The film and its lesson (an arrow isn't a passing) are ours, and so is the critics' last word after it.
+
+## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
+
+Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open
+question with nothing marked right, a sandbox.
+
+- **4 Matter.** Electrons arrive one at a time and still make bands; learn the path and the bands go. Four stories about what happened in between, all
+  giving the same dots, and what each costs. Test: a game that no pre-arranged answers can win more than 75% of the time, and that nature wins 85%.
+- **5 Cosmology.** The fish in the bowl: how flat is flat, seen from inside? A prediction that is told to the one it is about. Test: insiders can
+  measure the shape of their world without leaving it.
+- **6 Life.** A spot of chemistry that feeds, heals and divides, while its molecules pass through. Is it its parts? Test: it is all local chemistry.
+- **7 Cognition.** Perception as a guess, and what the authors say is wrong with "a controlled hallucination". Catching a ball by moving, with no
+  prediction of where it lands. Test: when the ball is out of sight.
+- **8 Consciousness.** An afterimage; two people whose reds are swapped, and every test that fails to tell; Hempel's dilemma. Test: is this only what
+  people once said about life?
+- **9 Earth.** A fishery run by one number; a planet of daisies that no one runs. Test: the managed fixes that worked.

@@ -1,0 +1,56 @@
+// Special relativity for two flashes and for two twins, the 1971 clock flights, and a film of balls that can run either way.
+// Distances in light years, times in years, speeds as a fraction of the speed of light.
+
+import { Rng } from '../../sim/rng';
+import { parseHash } from '../../ui/urlState';
+
+export const PAGE = 'explore/clock-time';
+
+export const gamma = (v: number) => 1 / Math.sqrt(1 - v * v);
+
+/** When something happens for a traveler at speed v, if it happens at place x and time t at home. */
+export const timeFor = (v: number, x: number, t: number) => gamma(v) * (t - v * x);
+
+/** The two flashes: both at time 0 at home, this far to the left and right. */
+export const FLASH = 5;
+
+/** Years that pass for a traveler who is away for `home` years at speed v. */
+export const travelYears = (home: number, v: number) => home * Math.sqrt(1 - v * v);
+export const TRIP = 20;
+
+/** Hafele and Keating (1972): nanoseconds gained by clocks flown around the world, with standard deviations. */
+export const FLIGHTS = [
+  { way: 'eastward', predicted: -40, predictedSd: 23, measured: -59, measuredSd: 10 },
+  { way: 'westward', predicted: 275, predictedSd: 21, measured: 273, measuredSd: 7 },
+];
+
+/** "Ode to Joy", as MIDI note numbers. */
+export const TUNE = [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62];
+export const hertz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
+
+// ---- the film
+
+export interface Ball { x: number; y: number; vx: number; vy: number }
+export const FILM = 7;
+
+/** n balls in the left half of a box one unit wide and 0.5 high. They pass through each other and bounce off the walls. */
+export function balls(n: number, seed: number): Ball[] {
+  const rng = new Rng(seed);
+  return Array.from({ length: n }, () => {
+    const angle = rng.uniform(0, 2 * Math.PI), speed = rng.uniform(0.12, 0.3);
+    return { x: rng.uniform(0.02, 0.48), y: rng.uniform(0.02, 0.48), vx: speed * Math.cos(angle), vy: speed * Math.sin(angle) };
+  });
+}
+const fold = (v: number, size: number) => { const m = ((v % (2 * size)) + 2 * size) % (2 * size); return m > size ? 2 * size - m : m; };
+export const place = (b: Ball, t: number): [number, number] => [fold(b.x + b.vx * t, 1), fold(b.y + b.vy * t, 0.5)];
+export const shareLeft = (bs: Ball[], t: number) => bs.filter((b) => place(b, t)[0] < 0.5).length / bs.length;
+
+// ---- the trip planner's settings in a link
+
+export interface Trip { home: number; v: number; age: number }
+export function sharedTrip(): Trip | null {
+  const s = parseHash().state as Partial<Trip> | null;
+  if (!s || typeof s !== 'object') return null;
+  const ok = (k: keyof Trip, lo: number, hi: number) => typeof s[k] === 'number' && s[k] >= lo && s[k] <= hi;
+  return ok('home', 1, 60) && ok('v', 0, 0.999) && ok('age', 0, 60) ? { home: s.home!, v: s.v!, age: s.age! } : null;
+}

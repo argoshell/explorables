@@ -32,3 +32,10 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 
 - 15 tests of the page's claims: 26 at 50 for water, the fall near freezing, the mixture's heat balance, Regnault's spreads, and every goal reachable.
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached, a shared sandbox link opening at the sandbox. No console errors.
+
+## `clock-time`, 2026-12-23
+
+- 9 tests: the order of the flashes for travelers, no effect before its cause, the twins' ages worked out in the traveler's own frames, the 1971
+  measurements against their predictions, and the film (one ball gives nothing away; forty do; it obeys the same law backwards).
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached, including three films of forty balls called in a row by counting
+  the balls on the left at the start. A shared trip opens at the trip. No console errors. The sound was not listened to.

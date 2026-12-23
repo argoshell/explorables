@@ -33,6 +33,11 @@ export const explorables: Explorable[] = [
     subtitle: 'In the same tub they read 50, 44 and 26. Which one is right?',
     load: () => import('./three-thermometers/ThreeThermometers').then((m) => m.ThreeThermometers),
   },
+  {
+    id: 'clock-time', title: 'What clocks leave out', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'A clock counts moments. You live through them. Which of the two is time?',
+    load: () => import('./clock-time/ClockTime').then((m) => m.ClockTime),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

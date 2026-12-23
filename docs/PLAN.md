@@ -21,3 +21,4 @@
 | --- | --- | --- |
 | `frictionless-slope` | draft, live since 2026-12-22 | The Blind Spot, page 1 |
 | `three-thermometers` | draft, live since 2026-12-23 | The Blind Spot, page 2 |
+| `clock-time` | draft, live since 2026-12-23 | The Blind Spot, page 3 |
