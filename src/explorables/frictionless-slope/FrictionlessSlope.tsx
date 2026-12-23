@@ -23,6 +23,8 @@ const SEP = '*Stanford Encyclopedia of Philosophy*';
 const WORKS: Work[] = [
   { authors: 'A. Frank, M. Gleiser and E. Thompson', year: '2019', title: 'The blind spot', venue: '*Aeon*, 8 January',
     url: 'https://aeon.co/essays/the-blind-spot-of-science-is-the-neglect-of-lived-experience' },
+  { authors: 'A. Frank, M. Gleiser and E. Thompson', year: '2024', title: '*The Blind Spot: Why Science Cannot Ignore Human Experience*', venue: 'MIT Press. Excerpt from Chapter 1, *Closer To Truth*, 8 March',
+    url: 'https://closertotruth.com/news/book-excerpt-the-blind-spot-why-science-cannot-ignore-human-experience/' },
   { authors: 'A. Gefter, with A. Frank, M. Gleiser and E. Thompson', year: '2024', title: 'What science forgets', venue: '*Nautilus*, 23 May',
     url: 'https://nautil.us/what-science-forgets-604648' },
   { authors: 'G. Galilei', year: '1638', title: '*Dialogues Concerning Two New Sciences*', venue: 'Translated by H. Crew and A. de Salvio, 1914',
@@ -138,7 +140,8 @@ export function FrictionlessSlope() {
         <p>Not Galileo, on the evidence of what you have read. And an engineer who uses a frictionless model knows how to put the friction back. Philosophers call this kind of model a
           Galilean idealization, and one common view is that such models can be corrected step by step, just as you stepped back down from the law. If scientists keep track of the way
           back, what have they forgotten?</p>
-        <p>The authors don't mainly accuse working scientists. Frank calls it a blind spot in the philosophy that gets attached to science, not in science itself. Thompson's
+        <p>The authors' answer is that the mistake isn't in the practice of science but in a philosophy that gets attached to it. They think that philosophy is so common, among scientists
+          as well as everyone else, that it passes for what science says (Frank and others, 2024). Thompson's
           example is the claim that physics shows free will to be an illusion: that, he says, treats a model with infinite precision as if it were the universe. And not every
           idealization can be undone. Some philosophers argue that there are models that fall apart if you try to put back what was left out.</p>
         <p>So part of the question is one of fact: how often do people take the model for the world? This page can't tell you that.</p>
@@ -150,7 +153,8 @@ export function FrictionlessSlope() {
         <p>Here is everything at once. Try a rough board and a careful hand, then a perfect board and a shaky one. When all you have is the dots, can you tell which is which?</p>
         <WhenNear minHeight={420}><Sandbox /></WhenNear>
         <Sources works={WORKS} more={MORE}>
-          <p>The account of the authors' argument follows their 2019 essay and the 2024 interview, not the book, which goes further. The quotations from Galileo are from the Third and
+          <p>The account of the authors' argument follows their 2019 essay, the 2024 interview and a published excerpt from the book's first chapter. We
+            haven't used the rest of the book. The quotations from Galileo are from the Third and
             Fourth Days of the <i>Two New Sciences</i> (national edition, pages 212 and 274 to 276). The blind-spot figure, the steps of the climb, the point about grip and
             the answers put in each side's mouth are ours.</p>
         </Sources>

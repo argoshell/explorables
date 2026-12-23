@@ -8,7 +8,11 @@ book's order, one page at a time, each workshopped with Jason before it is built
 - Main source (Jason's choice): the authors' essay "The blind spot", Aeon, 8 January 2019,
   https://aeon.co/essays/the-blind-spot-of-science-is-the-neglect-of-lived-experience. It is five years older than the book.
 - The authors' interview with A. Gefter, Nautilus, 23 May 2024, https://nautil.us/what-science-forgets-604648.
-- We have not read the book. Pages must cite the essay or interview for the authors' views, and never say "the book says" beyond its contents list.
+- An excerpt from the book's Chapter 1, Closer To Truth, 8 March 2024,
+  https://closertotruth.com/news/book-excerpt-the-blind-spot-why-science-cannot-ignore-human-experience/. Found 2026-12-23. It is firmer than the
+  essay: idealized objects are "fictional entities that we use as tools", and most scientists absorb the blind-spot view without noticing.
+- We have not read the rest of the book. Cite only the essay, the interview and the excerpt for the authors' views, and never say what any other
+  part of the book says beyond its contents list.
 - Chapter titles come from a search summary of the publisher's contents list: check them against the publisher's page before publishing.
 - Critics to read before writing the tests: A. Potochnik, *Public Understanding of Science* (2025), https://doi.org/10.1177/09636625241294089;
   M. Segall, https://footnotes2plato.com/2024/06/21/review-of-the-blind-spot-why-science-cannot-ignore-human-experience/. Segall's
@@ -19,7 +23,7 @@ book's order, one page at a time, each workshopped with Jason before it is built
 | # | book | idea for the page | authors' text we have |
 | --- | --- | --- | --- |
 | 1 | Introduction; 1 The Surreptitious Substitution | The slope nobody has rolled a ball down: Galileo's frictionless plane | essay: good |
-| 2 | 2 The Ascending Spiral of Abstraction | From hot and cold hands to absolute temperature | interview: brief |
+| 2 | 2 The Ascending Spiral of Abstraction | From hot and cold hands to absolute temperature: proposal below | excerpt and interview: brief but direct |
 | 3 | 3 Time | Clock time and lived duration; Bergson and Einstein | essay: good |
 | 4 | 4 Matter | Quantum measurement, and what each interpretation costs | essay: good |
 | 5 | 5 Cosmology | Describing a universe from inside it | essay and interview: good |
@@ -37,7 +41,8 @@ Built to the proposal below, with one objection added (two kinds of "no friction
 - Not read, and listed only as further reading: the book, McMullin (1985), Settle (1961), Potochnik (2017).
 - Potochnik's review of the book is behind a paywall, so the page doesn't rely on it. Someone with access should check whether it raises an
   objection the page misses.
-- The authors don't say that idealizing is wrong, or that working scientists are the ones who forget. Keep both when editing the text.
+- The authors don't say that idealizing is wrong. They place the mistake in a philosophy attached to science, not in its practice, but say that most
+  scientists hold it. (Corrected 2026-12-23: the page first said they don't mainly accuse working scientists.)
 
 ### The proposal
 
@@ -52,3 +57,38 @@ Question: Galileo's law describes a slope with no friction. Nobody has ever seen
 5. **Test it.** Objections, each with something to try: the ideal law predicts slopes nobody has rolled yet, so doesn't it capture something
    real? Do working scientists make this mistake at all? The reader places their own answer.
 6. **Sandbox.** Slope, friction, timing error.
+
+## Page 2, proposal (2026-12-23, waits for Jason)
+
+Question: put a mercury, an alcohol and a water thermometer in the same tub. They read 50, 44 and 26. Which one is right, and how would you find out
+without a thermometer you already trust?
+
+1. **Two hands, one bowl.** One hand has been in cold water, the other in hot; both go into the same bowl, and disagree. Something to do at home, and
+   a figure to do it in. Locke (1690) used it to argue that the heat we feel isn't in the water.
+2. **Trust a tube instead.** Make a thermometer: fill a tube, mark it in melting ice and in boiling water, divide by 100. Now everyone who looks agrees.
+3. **The tubes disagree.** Predict first, then warm the tub. All agree at 0 and 100 and nowhere between; the water thermometer even falls as the
+   tub warms from 0 to 4. The reader looks for the right one and finds that every check uses another thermometer.
+4. **Climb anyway.** Each rung stands on the one below and corrects it: hands, then tubes; De Luc's mixtures (equal parts at 0 and 100 should make 50,
+   if water takes the same heat for every degree: Dalton said that begged the question); Regnault, who asked only that thermometers of one kind agree
+   with each other, and found that air ones do and mercury ones don't; Kelvin's scale, which needs no particular substance.
+5. **The swap.** At the top: temperature is what's real, hot and cold are mere appearance. This is the authors' own example of the mistake. They have
+   no quarrel with the climb.
+6. **Test it.** (a) The thermometer showed that one bowl fooled two hands. Doesn't that put it above experience? Or did we trust it only because
+   people looking at it agreed? (b) Gases agree with each other. Have they found something, or did we choose what agrees? (c) Was the hand wrong
+   at all? A spoon and a wooden board in one room feel different because heat leaves the hand at different rates: maybe it answers another question.
+7. **Sandbox.** Choose liquids, fixed points and the tub; share the setup.
+
+What it adds to page 1: there the ideal was known and the runs fell short of it. Here nobody has the right answer to compare with.
+
+Sources so far:
+
+- Read: the excerpt and interview; Locke, *Essay*, II.viii.21 (Gutenberg 10615); Thomson (Kelvin) 1848,
+  https://zapatopi.net/kelvin/papers/on_an_absolute_thermometric_scale.html; a review of thermal illusions, Frontiers in Human Neuroscience 2023,
+  https://doi.org/10.3389/fnhum.2023.1278894 (only its passage on adaptation).
+- Numbers: H. Chang, *Inventing Temperature* (2004), pp. 58, 63, 64 and 80, as copied in J. Bain's lecture notes,
+  https://research.engineering.nyu.edu/~jbain/heat/Lectures/02.ChangChap2.pdf. We have not read Chang; check the pages before publishing.
+  Mercury, alcohol, water at 25: 25, 22, 5; at 50: 50, 44, 26; at 75: 75, 70, 57.
+- Our own check from the density of water (Kell 1975, https://doi.org/10.1021/je60064a005; formula from memory, verify it): a water thermometer in
+  glass that doesn't expand reads 6, 28 and 59 where Chang's table has 5, 26 and 57, and falls to -0.3 at 4 degrees.
+- Still to find: a study of the two-hands effect with numbers for the figure, and the heat flow for the spoon and the board.
+- Not known: how far the book's Chapter 2 follows this story. Thompson's précis of the book (2025, paywalled) cites Chang.
