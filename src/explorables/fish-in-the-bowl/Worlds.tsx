@@ -1,7 +1,7 @@
 // A round world seen from inside: its triangles, the worlds that fit a measurement, the lamp that reads its own forecast, and the sandbox.
 
 import { useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { ShareButton } from '../../ui/ShareButton';
 import { useCanvas } from '../../ui/hooks/useCanvas';
 import { useTheme, withAlpha } from '../../ui/theme';
@@ -130,18 +130,18 @@ export function Lamp() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'Yes, and we have the start of one', says: 'The universe is what there is, and it follows laws. We are a small part of it, and small parts can work out large things.',
+const VIEWS: Voices = {
+  found: { name: 'Yes, and we have the start of one', says: 'The universe is what there is, and it follows laws. We are a small part of it, and small parts can work out large things.',
     best: 'The fish can measure its world without leaving it. We have measured the curve of ours, to a few tenths of a percent.',
     hard: 'What you have measured is the part that you can see. How would you find out that the rest is anything like it?' },
-  { name: 'Only of what we can see', says: 'There is a very good theory of the part that we can observe. Beyond that there are models, and "the whole" is a name for something that no measurement reaches.',
+  made: { name: 'Only of what we can see', says: 'A theory is a model that people build and test against what they can observe. Of that part there is a very good one. Beyond it, "the whole" is a name for something that no measurement reaches.',
     best: 'It keeps everything that has been tested and claims nothing else.',
     hard: 'Is a galaxy just past the edge of what we can see less real than one just inside it?' },
-  { name: 'No, the whole isn\'t a thing', says: 'A theory describes something from outside it. There is no outside here. "The universe" isn\'t one more object, only very large.',
+  lived: { name: 'No, the whole isn\'t a thing', says: 'A theory describes something from outside it. There is no outside here. "The universe" isn\'t one more object, only very large.',
     best: 'A complete description would have to include whoever is giving it, and what they do because of it.',
     hard: 'People gave reasons like this for what we could never know about the stars. What makes this "never" better than theirs?' },
-];
-export const Stand = () => <OpenQuestion question="Can there be a theory of everything there is?" views={VIEWS} />;
+};
+export const Stand = () => <BlindSpotQuestion question="Can there be a theory of everything there is?" views={VIEWS} />;
 
 export function OwnWorld() {
   const [s, set] = useShared(PAGE, WORLD);

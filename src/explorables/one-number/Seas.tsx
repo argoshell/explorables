@@ -1,7 +1,7 @@
 // Twenty seas under one rule, the planet of daisies, and the rule that listens.
 
 import { useMemo, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { ShareButton } from '../../ui/ShareButton';
 import { Key, Plot } from '../../ui/SmallPlot';
 import { useTheme, withAlpha } from '../../ui/theme';
@@ -81,18 +81,18 @@ export function AShare() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'Better managers', says: 'The trouble was bad numbers and weak rules. Measure more, allow for mistakes, make the rules stick, and we can look after the planet.',
+const VIEWS: Voices = {
+  found: { name: 'Better managers', says: 'How the sea and the planet work is there to be found out. Measure more, allow for mistakes, make the rules stick, and we can look after them.',
     best: 'It has worked. Many fish stocks that are watched and managed with care are growing, and the ozone layer is healing.',
     hard: 'Who decides what the planet is being managed for? And what else is there that nobody has thought to measure?' },
-  { name: 'A different idea of nature', says: 'We ruin what we take to be a store of goods. Until we see ourselves as part of the living world, each fix will only make room for the next disaster.',
-    best: 'Rules get bent when nobody cares about what they protect. People look after what they feel they belong to.',
-    hard: 'Suppose that everyone\'s idea of nature changed tonight. What would be done tomorrow, and would it be done without numbers?' },
-  { name: 'Power, not ideas', says: 'Those who gain by taking go on taking, and will pick whatever philosophy excuses it. Change who decides.',
+  made: { name: 'Power, not ideas', says: 'The rules were made by people, and mostly by those who gain from taking. They will pick whatever philosophy excuses it. Change who makes the rules.',
     best: 'In Newfoundland the scientists asked for a deep cut in the catch years before the end. They were not short of an idea.',
     hard: 'Why did "the fish will keep coming" sound like a good excuse to so many people?' },
-];
-export const Stand = () => <OpenQuestion question="What would it take to live well on the Earth?" views={VIEWS} />;
+  lived: { name: 'A different idea of nature', says: 'We ruin what we take to be a store of goods. Until we see ourselves as part of the living world, each fix will only make room for the next disaster.',
+    best: 'Rules get bent when nobody cares about what they protect. People look after what they feel they belong to.',
+    hard: 'Suppose that everyone\'s idea of nature changed tonight. What would be done tomorrow, and would it be done without numbers?' },
+};
+export const Stand = () => <BlindSpotQuestion question="What would it take to live well on the Earth?" views={VIEWS} />;
 
 export function OwnRule() {
   const [s, set] = useShared(PAGE, OWN), kind = s.share === 1 ? 'share' as const : 'amount' as const, out = useMemo(() => seas({ kind, take: s.take, swing: s.swing, over: s.over }), [kind, s.take, s.swing, s.over]);

@@ -87,6 +87,7 @@ export function YourRed() {
         <p>Third, suppose that the authors are right, and that experience comes first. What should a scientist do differently tomorrow? "Notice what you have set aside" is good advice, but it isn't an experiment. The authors might say that not every
           mistake is one that an experiment can put right. If you have mixed up the map and the land, more surveying won't help.</p>
         <Stand />
+        <p>Many philosophers would add a fourth answer: experience is real, and is something more in the world than physics has so far described. It is a kind of Found. It puts experience on the list of things, and then has to say why the list seemed complete without it.</p>
       </Section>
 
       <Section id="catch" n={6} title="Catch the swap">

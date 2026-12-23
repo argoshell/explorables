@@ -1,7 +1,7 @@
 // The dish of chemistry: a spot to cut, a spot whose matter is followed, a dish to stir, the lists of what counts as alive, and the garden.
 
 import { useEffect, useRef, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { ShareButton } from '../../ui/ShareButton';
 import { useTheme } from '../../ui/theme';
 import { useVisible } from '../../ui/useLive';
@@ -130,18 +130,18 @@ export function Lists() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'The parts are', says: 'There are molecules in the dish, and rules for how they react. "Spot" is our word for where some of them are crowded.',
+const VIEWS: Voices = {
+  found: { name: 'The parts are', says: 'There are molecules in the dish, and rules for how they react. "Spot" is our word for where some of them are crowded.',
     best: 'We ran it with nothing else. No cell of the dish was ever told about spots, and they came anyway.',
     hard: 'Every one of those molecules is soon gone, and the spot is still there. What are you talking about when you say "it"?' },
-  { name: 'The pattern is', says: 'What is there is the going-on. Matter passes through it, and it keeps itself in shape. A living thing is like that all the way down.',
-    best: 'It explains what the parts list leaves out: why stirring is the end of it, though nothing has been taken away.',
-    hard: 'What does the pattern do that the molecules in it aren\'t already doing?' },
-  { name: 'It depends who is asking', says: 'A chemist needs molecules, and somebody counting needs spots. Neither has found what is really there. Each has found what helps.',
+  made: { name: 'It depends who is asking', says: 'A chemist needs molecules, and somebody counting needs spots. Neither has found what is really there. Each has found what helps.',
     best: 'Nobody has ever had to choose between them in order to predict something.',
     hard: 'A cat seems to be one thing, and to mind if you cut it. Is that only our way of counting?' },
-];
-export const Stand = () => <OpenQuestion question="So what is really there?" views={VIEWS} />;
+  lived: { name: 'The pattern is', says: 'What is there is the going-on. Matter passes through it, and it keeps itself in shape. We know that from the inside, because we are like that ourselves.',
+    best: 'It explains what the parts list leaves out: why stirring is the end of it, though nothing has been taken away.',
+    hard: 'What does the pattern do that the molecules in it aren\'t already doing?' },
+};
+export const Stand = () => <BlindSpotQuestion question="So what is really there?" views={VIEWS} />;
 
 export function Garden() {
   const [s, set] = useShared(PAGE, GARDEN), d = useRef<Dish>(null!);

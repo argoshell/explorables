@@ -49,7 +49,7 @@ export function Article({ id, sections, children }: { id: string; sections: Sect
         {children}
         <footer className="xp-end">
           {next && <a className="xp-next" href={`#/${routeOf(next)}`}>
-            <span className="xp-next-k">Next in the series</span><span className="xp-next-title">{next.title}</span><span className="xp-next-sub"><Rich text={next.subtitle} /></span>
+            <span className="xp-next-k">Next: page {at + 2} of {pages.length}</span><span className="xp-next-title">{next.title}</span><span className="xp-next-sub"><Rich text={next.subtitle} /></span>
           </a>}
           <a className="xp-end-back" href={home}>← Back to {group ? group.title : 'all explorables'}</a>
         </footer>

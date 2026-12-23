@@ -1,7 +1,7 @@
 // Bumps that are dents, a car in fog, a ball to catch by keeping it rising steadily, and two fielders side by side.
 
 import { useEffect, useRef, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { ShareButton } from '../../ui/ShareButton';
 import { Key, Plot } from '../../ui/SmallPlot';
 import { useTheme } from '../../ui/theme';
@@ -149,18 +149,18 @@ export function TwoFielders() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'In the head', says: 'The mind is what the brain does. The body and the world send it signals and take its orders.',
+const VIEWS: Voices = {
+  found: { name: 'In the head', says: 'The mind is what the brain does. The body and the world send it signals and take its orders.',
     best: 'You can lie still in the dark and still think, dream and remember. Damage to the brain changes the mind as damage to a leg doesn\'t.',
     hard: 'When a fielder catches a ball by keeping it on the bar, which part of the catching was in the head?' },
-  { name: 'In the loop', says: 'The mind is something that a whole living body does with what is around it. The brain is one part of that.',
-    best: 'The fielder needs no picture of the field. The running and the looking do together what neither could do alone.',
-    hard: 'If the loop goes out through the ball, where does it stop? Is the batter part of your mind?' },
-  { name: 'Between us', says: 'Minds are made with other minds. Words, numbers, and the idea of a brain all came from living together.',
+  made: { name: 'Between us', says: 'Minds are made with other minds. Words, numbers, and the idea of a brain all came from living together.',
     best: 'Science itself needs it: nobody ever found out anything about brains alone.',
     hard: 'A pain is yours, even with nobody near. How could that be between people?' },
-];
-export const Stand = () => <OpenQuestion question="Where is your mind?" views={VIEWS} />;
+  lived: { name: 'In the loop', says: 'The mind is something that a whole living body does with what is around it. The brain is one part of that.',
+    best: 'The fielder needs no picture of the field. The running and the looking do together what neither could do alone.',
+    hard: 'If the loop goes out through the ball, where does it stop? Is the batter part of your mind?' },
+};
+export const Stand = () => <BlindSpotQuestion question="Where is your mind?" views={VIEWS} />;
 
 export function OwnField() {
   const [s, set] = useShared(PAGE, FIELD);

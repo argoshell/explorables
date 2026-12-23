@@ -92,3 +92,8 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - Tests: every page of a series is under its address, writes its settings there, and links only to addresses that exist; first addresses are sent on.
 - In a browser: an old shared link opens at the new address with its settings; next, back to the series, and the browser's own back; dark mode.
 - `npm run check` now follows the cards from the home page to each series and its pages: 22 ok at normal speed and slowed down.
+
+## Three voices, next links and the best marks, 2026-12-23
+
+- Tests: every page of the series has one closing question in the three voices (the type asks for all three), and the best marks on page 2 are 12 and 84.
+- In a browser: all 27 answers open; each page's last link leads to the top of the next one, and the ninth goes back to the series; page 2's new goal reached at 12 and 84.

@@ -1,7 +1,7 @@
 // An afterimage, two people whose colors may be swapped, three meanings of "physical", and the swaps to catch.
 
 import { useEffect, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { ShareButton } from '../../ui/ShareButton';
 import { useTheme } from '../../ui/theme';
 import { useShared } from '../../ui/useShared';
@@ -113,18 +113,18 @@ export function Physical() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'What a brain does', says: 'Seeing red is something that happens in a brain. When we understand everything that the brain does, there will be nothing left over to explain.',
+const VIEWS: Voices = {
+  found: { name: 'What a brain does', says: 'Seeing red is something that happens in a brain. When we understand everything that the brain does, there will be nothing left over to explain.',
     best: 'People said the same of life: that no chemistry could ever explain it. Piece by piece, the mystery went away.',
     hard: 'Heartbeats and healing were always things that anyone could watch. Who has ever watched your red?' },
-  { name: 'Something more in the world', says: 'Experience is real, and no list of what brains do contains it. The world has more in it than physics has so far described.',
-    best: 'You could know everything about Ben\'s brain and still ask what red is like for him. The question seems to make sense.',
-    hard: 'If it adds nothing to what brains do, how did you manage to say that you have it?' },
-  { name: 'Where all this starts', says: 'Experience isn\'t one of the things that we find in the world. It is how there comes to be a world for anyone to find things in.',
+  made: { name: 'A way of speaking', says: '"What red is like" is a phrase that people made up. It picks out where red belongs among the other colors, and what we do about it. There is no further thing behind it.',
+    best: 'Red\'s place among the colors can be measured, and it was enough to catch Ben.',
+    hard: 'You saw something on the white screen. Was that only a way of speaking?' },
+  lived: { name: 'Where all this starts', says: 'Experience isn\'t one of the things that we find in the world. It is how there comes to be a world for anyone to find things in.',
     best: 'Every fact about brains was seen by someone. You can\'t get behind that and look at it from the back.',
     hard: 'There were brains before there was anyone to study them, and before that there were none. How did the starting point get started?' },
-];
-export const Stand = () => <OpenQuestion question="What is it, to see red?" views={VIEWS} />;
+};
+export const Stand = () => <BlindSpotQuestion question="What is seeing red?" views={VIEWS} />;
 
 export function Catch() {
   const theme = useTheme(), [s, set] = useShared(PAGE, SWAPS), swap: Swap = { turn: s.turn, mirror: s.mirror === 1 }, pairs = caught(swap);

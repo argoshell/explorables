@@ -173,7 +173,13 @@ export function ThreeThermometers() {
 
       <Section id="sandbox" n={7} title="Your own marks">
         <p>Nothing forced anyone to use ice and boiling water. Mark the three thermometers in two other tubs, and see where they agree. Can you make them agree everywhere?</p>
-        <WhenNear minHeight={400}><Sandbox /></WhenNear>
+        <WhenNear minHeight={460}><Sandbox /></WhenNear>
+        <Aside title="Is there a best pair of marks?">
+          <p>It depends on what you want. Move the marks together, say to 45 and 55, and the three agree almost perfectly between them. But that is a small part of the range, and in the other tubs they come apart by as much as 25 degrees.
+            If you want the smallest disagreement anywhere from ice to boiling, the best marks are at about 12 and 84. That cuts the worst of it in half, from 24 degrees to 12. No pair of marks gets rid of it, because the liquids really do swell in different
+            ways.</p>
+          <p>So even "best" has to be decided by somebody. The marks can't tell you whether to care about the middle or about the ends.</p>
+        </Aside>
         <Sources works={WORKS} more={MORE}>
           <p>The authors' argument is taken from the published excerpt and the interview, where temperature is a brief example. We haven't read the rest of the book, and don't know how
             closely its own chapter on abstraction follows this story. We haven't read Chang's book either: its tables and the quotation from Dalton come from Bain's lecture notes. De Luc's readings

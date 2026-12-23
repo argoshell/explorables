@@ -2,13 +2,13 @@
 // question, and the sandbox.
 
 import { useEffect, useRef, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { Key, Plot } from '../../ui/SmallPlot';
 import { useTheme } from '../../ui/theme';
 import { hashFor, writeHash } from '../../ui/urlState';
 import { Figure, Goal, Scrub } from '../../ui/widgets';
 import {
-  closest, deLuc100, DE_LUC, difference, GLASSES, HAND, LIQUIDS, mixture, OTHER_GAS, readingBetween, THIN_AIR, touch, type Liquid,
+  closest, deLuc100, DE_LUC, difference, GLASSES, HAND, LIQUIDS, mixture, OTHER_GAS, readingBetween, strays, THIN_AIR, touch, type Liquid,
 } from './model';
 import { airColor, liquidColor, PAGE, sharedSettings, type Box } from './settings';
 
@@ -128,18 +128,18 @@ export function Touch() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'Something in the tub', says: 'There was a right answer all along. Each better thermometer came closer to it.',
+const VIEWS: Voices = {
+  found: { name: 'Something in the tub', says: 'There was a right answer all along. Each better thermometer came closer to it.',
     best: 'Air at different pressures agreed with itself, though nobody arranged for it to. It is hard to see why it would if there were nothing there to agree about.',
     hard: 'You never compared a thermometer with the temperature itself, only with other thermometers. How would you know that you were coming closer?' },
-  { name: 'A rule we agreed on', says: 'We chose the liquid, the two marks and the even steps. Fifty is what our rule gives.',
+  made: { name: 'A rule we agreed on', says: 'We chose the liquid, the two marks and the even steps. Fifty is what our rule gives.',
     best: 'Each of the three thermometers looked right once you trusted it. Something had to be chosen before anything could be measured.',
     hard: 'Mercury in one glass disagreed with mercury in another, and no rule of ours could stop it. If we make the rules, what was it that said no?' },
-  { name: 'A steadier kind of feeling', says: 'A thermometer does what hands do, in a way that people can share and check.',
+  lived: { name: 'A steadier kind of feeling', says: 'A thermometer does what hands do, in a way that people can share and check.',
     best: 'Hands came first. They told you which tub was warmer before there was a scale, and somebody still has to look at the tube.',
     hard: 'The scale goes where no hand can, and it overruled the hands about the middle bowl. How can feeling be the basis of something that corrects it?' },
-];
-export const Stand = () => <OpenQuestion question="So what is the 50 a number of?" views={VIEWS} />;
+};
+export const Stand = () => <BlindSpotQuestion question="So what is temperature?" views={VIEWS} />;
 
 export function Sandbox() {
   const theme = useTheme(), color = liquidColor(theme);
@@ -152,15 +152,16 @@ export function Sandbox() {
   const tubs = Array.from({ length: 101 }, (_, i) => i), xs = tubs.map((T) => at(box.trust, T));
   const gaps = LIQUIDS.map((l) => tubs.map((T): [number, number] => [at(box.trust, T), at(l, T) - at(box.trust, T)]));
   const all = gaps.flat().map((g) => g[1]), lo = Math.min(-5, ...all), hi = Math.max(5, ...all), pad = (hi - lo) * 0.05;
-  const between = LIQUIDS.flatMap((l) => tubs.filter((T) => T >= box.lo && T <= box.hi).map((T) => Math.abs(at(l, T) - at(box.trust, T))));
+  const far = strays(box.trust, box.lo, box.hi);
   const share = () => {
     const url = `${location.href.split('#')[0]}${hashFor(PAGE, box)}`;
     void navigator.clipboard?.writeText(url).then(() => setCopied(true), () => {});
   };
   return (
+    <>
     <Figure caption={<>Mark all three in one tub at <Scrub label="lower mark" value={box.lo} onChange={(v) => set({ lo: v })} min={0} max={45} step={1} /> and another
       at <Scrub label="upper mark" value={box.hi} onChange={(v) => set({ hi: v })} min={55} max={100} step={1} />, on today's scale. Between the marks, they stray from
-      the {box.trust} by at most <b className="num">{Math.max(...between).toFixed(1)}</b> degrees.</>}>
+      the {box.trust} by up to <b className="num">{far.between.toFixed(1)}</b> degrees. Over all the tubs from ice to boiling, by up to <b className="num">{far.anywhere.toFixed(1)}</b>.</>}>
       <h3 className="xp-panel-title">How far each strays from the {box.trust}</h3>
       <Plot height={260} xr={[Math.min(...xs), Math.max(...xs)]} yr={[lo - pad, hi + pad]} xLabel={`what the ${box.trust} reads`} yLabel="difference (degrees)" label={`Differences from the ${box.trust} thermometer`} deps={[box]}
         draw={({ ctx, line, x, y }) => {
@@ -174,5 +175,7 @@ export function Sandbox() {
         <button className="btn" onClick={share}>{copied ? 'Link copied' : 'Copy a link to this'}</button>
       </div>
     </Figure>
+    <Goal done={box.trust === 'mercury' && far.anywhere < 13} hint="Very close marks don't do it. Try moving each a little way in from the end.">Trusting the mercury, choose marks that keep the others within 13 degrees of it in every tub.</Goal>
+    </>
   );
 }

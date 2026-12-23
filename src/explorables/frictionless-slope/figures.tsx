@@ -7,7 +7,7 @@ import {
   averages, BOARD, excess, FIRST, GRIP_HEIGHT, gripNeeded, gripTime, lawDistance, lawTime, mean, PARTS, runs, SMOOTH, smoothed, UNTRIED,
   type Run,
 } from './model';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { Plot } from '../../ui/SmallPlot';
 import { RunKey } from './RunKey';
 import { Board } from './Rolling';
@@ -145,19 +145,18 @@ export function Grip() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'Something real that friction hides', says: 'The law was true of the slope all along. Smoothing the board uncovers it.',
+const VIEWS: Voices = {
+  found: { name: 'Something real that friction hides', says: 'The law was true of the slope all along. Smoothing the board uncovers it.',
     best: 'It told you the time on a slope nobody had tried. It is hard to see how it could if it had nothing to do with how the world is.',
     hard: 'Which law? With no resistance the ball rolls; with no grip it slides. If friction hides one thing, why are there two?' },
-  { name: 'A limit that real slopes approach', says: 'No slope obeys the law, but smoother ones come as close as you like.',
-    best: 'You watched it happen, and could say how far off each board was.',
-    hard: 'Everything you saw was a rough board and a shaky hand. What makes the place they point to more than a mark on your page?' },
-  { name: 'A tool people made for predicting', says: 'The law is something we built from runs like yours, and it is good because it works.',
+  made: { name: 'A tool people made for predicting', says: 'The law is something we built from runs like yours, and it is good because it works.',
     best: 'You built it: you can name what was set aside at every step, and it is always checked by somebody looking.',
     hard: 'Many tools could have been built. Why does this one work, and on slopes it was never fitted to?' },
-];
-
-export const Stand = () => <OpenQuestion question="So what is the law about?" views={VIEWS} />;
+  lived: { name: 'What our trials settle toward', says: 'The law grew out of rolling real balls and watching them. It says what those trials come to as the boards get smoother, and it means nothing apart from them.',
+    best: 'You watched it happen: smoother boards came closer and closer, and you could say how far off each one was.',
+    hard: 'It was right about slopes that nobody had tried. If it is only about our trials, how does it reach so far beyond them?' },
+};
+export const Stand = () => <BlindSpotQuestion question="So what is Galileo's law?" views={VIEWS} />;
 
 export function Sandbox() {
   const [box, setBox] = useState<Box>(() => sharedSettings() ?? { ...FIRST, n: 10 });

@@ -1,6 +1,7 @@
 // Every series and every explorable on the site, in the order they are shown. Adding one here is all the registration it needs.
 
 import type { ComponentType } from 'react';
+import { VOICES } from './blind-spot-voices';
 
 /** Pages that belong together and are read in order. The home page shows one card for the whole series. */
 export interface Series {
@@ -10,6 +11,8 @@ export interface Series {
   subtitle: string;
   /** Paragraphs at the top of the series' own page. *Asterisks* mark italics. */
   intro: string[];
+  /** Voices that come back on every page, explained on the series' page. */
+  voices?: { name: string; says: string }[];
 }
 
 export const series: Series[] = [
@@ -18,7 +21,9 @@ export const series: Series[] = [
     intro: [
       'Adam Frank, Marcelo Gleiser and Evan Thompson think that science has a blind spot. It begins with what people see, feel and do, and builds something simpler out of it. Then, they say, we take the simple thing for the real one, and forget where it came from.',
       'Each page takes one case, gives their argument its best form, and then tests it. None of them tells you who is right. The order is that of their book, *The Blind Spot* (2024), but the pages follow a shorter essay by the same authors and an interview with them. You can start anywhere.',
+      'Every page ends with a question, and the same three voices answer it. None is marked right.',
     ],
+    voices: Object.values(VOICES),
   },
 ];
 

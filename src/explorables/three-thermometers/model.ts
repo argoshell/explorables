@@ -31,6 +31,16 @@ export function readingBetween(liquid: Liquid, T: number, lo: number, hi: number
   return lo + ((hi - lo) * (reading(liquid, T) - a)) / (b - a);
 }
 
+/** How far apart the thermometers get from the trusted one, at worst: in the tubs between the marks, and in all of them from 0 to 100. */
+export function strays(trust: Liquid, lo: number, hi: number): { between: number; anywhere: number } {
+  let between = 0, anywhere = 0;
+  for (let T = 0; T <= 100; T++) {
+    const right = readingBetween(trust, T, lo, hi), d = Math.max(...LIQUIDS.map((l) => Math.abs(readingBetween(l, T, lo, hi) - right)));
+    anywhere = Math.max(anywhere, d); if (T >= lo && T <= hi) between = Math.max(between, d);
+  }
+  return { between, anywhere };
+}
+
 /** Chang (2004), p. 58: what each reads in the same tubs. */
 export const CHANG: Record<Liquid, number>[] = [
   { mercury: 25, alcohol: 22, water: 5 }, { mercury: 50, alcohol: 44, water: 26 }, { mercury: 75, alcohol: 70, water: 57 },

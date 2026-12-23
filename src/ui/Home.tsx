@@ -61,6 +61,7 @@ export function SeriesHome({ s }: { s: Series }) {
         <a className="xp-back" href="#/">← All explorables</a>
         <h1>{s.title}</h1>
         {s.intro.map((t) => <p key={t}><Rich text={t} /></p>)}
+        {s.voices && <ul className="xh-voices">{s.voices.map((v) => <li key={v.name}><b>{v.name}.</b> {v.says}</li>)}</ul>}
       </div>
       <div className="xh-grid">{pagesOf(s.id).map((e, i) => <PageCard key={e.id} e={e} n={i + 1} p={progress[e.id]} />)}</div>
     </div>

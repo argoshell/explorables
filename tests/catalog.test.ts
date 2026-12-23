@@ -41,6 +41,8 @@ describe.each(explorables)('$id', (e) => {
     // The address it writes its settings to, if it has any, is its own
     const own = /PAGE = '([^']+)'/.exec(text);
     if (own) expect(own[1]).toBe(routeOf(e));
+    // Every page of the Blind Spot series ends with the same three voices
+    if (e.series === 'blind-spot') expect(text.match(/<BlindSpotQuestion /g)).toHaveLength(1);
     // Links to other pages go to where they are now
     for (const [, to] of text.matchAll(/href="#\/([^"?]+)/g)) expect(explorables.map(routeOf)).toContain(to);
   });

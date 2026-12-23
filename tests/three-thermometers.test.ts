@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  CHANG, closest, deLuc100, DE_LUC, difference, feels, GLASSES, HAND, LIQUIDS, mixture, OTHER_GAS, reading, readingBetween, SOAKED, THIN_AIR,
+  CHANG, closest, deLuc100, DE_LUC, difference, feels, GLASSES, HAND, LIQUIDS, mixture, OTHER_GAS, reading, readingBetween, SOAKED, strays, THIN_AIR,
   touch, waterDensity,
 } from '../src/explorables/three-thermometers/model';
 
@@ -43,6 +43,16 @@ describe('the thermometers', () => {
     expect(reading('water', low)).toBeLessThan(-0.5);
     expect(reading('water', 11.5)).toBeLessThan(0);
     expect(reading('water', 12.1)).toBeGreaterThan(0);
+  });
+
+  it('the best marks for the whole range are at 12 and 84: they halve the worst disagreement, and nothing removes it', () => {
+    let best = { lo: 0, hi: 0, by: Infinity };
+    for (let lo = 0; lo <= 45; lo++) for (let hi = 55; hi <= 100; hi++) { const by = strays('mercury', lo, hi).anywhere; if (by < best.by) best = { lo, hi, by }; }
+    expect([best.lo, best.hi]).toEqual([12, 84]);
+    expect(best.by).toBeCloseTo(12.1, 1);
+    expect(strays('mercury', 0, 100).anywhere).toBeCloseTo(24, 0);
+    expect(strays('mercury', 45, 55).between).toBeLessThan(0.5);
+    expect(strays('mercury', 45, 55).anywhere).toBeCloseTo(25.5, 0);
   });
 
   it('marked in two closer tubs, they agree better between the marks and disagree outside them', () => {

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export interface View { name: string; says: string; best: string; hard: string }
+export interface View { /** Whose answer it is, when the same voices come back on several pages. */ label?: string; name: string; says: string; best: string; hard: string }
 
 export function OpenQuestion({ question, views }: { question: string; views: View[] }) {
   const [k, setK] = useState<number | null>(null);
@@ -12,7 +12,7 @@ export function OpenQuestion({ question, views }: { question: string; views: Vie
       <div className="xp-predict-opts">
         {views.map((v, i) => (
           <button key={v.name} className="btn" aria-pressed={k === i} onClick={() => setK(i)}
-            style={k === i ? { borderColor: 'var(--accent)', boxShadow: 'inset 0 0 0 1px var(--accent)' } : undefined}>{v.name}</button>
+            style={k === i ? { borderColor: 'var(--accent)', boxShadow: 'inset 0 0 0 1px var(--accent)' } : undefined}>{v.label && <span className="xp-voice">{v.label}</span>}{v.name}</button>
         ))}
       </div>
       <div className="xp-predict-a" aria-live="polite">

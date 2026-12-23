@@ -1,6 +1,12 @@
 # Decisions
 
 ## Decided by Jason
+- 2026-12-23, on the series: the closing question of page 2 was awkward; label the different views so that they are the same across the pages; and link each page to the
+  next at its end. So the same three voices now answer on every page: Found, Made and Lived (`src/explorables/blind-spot-voices.ts`), explained on the series' page. The names are
+  ours. New answers were written for page 1 (Lived) and page 8 (Made), and five others reworded; page 1's "a limit that real slopes approach" became part of Lived, and page 8's
+  "something more in the world" a sentence after the question.
+- 2026-12-23, on page 2: the last figure seemed to have no answer but the ends of its sliders. It now also shows the disagreement over the whole range, which has a best pair of marks (12
+  and 84), with a goal and an explanation.
 - 2026-12-23: a series has its own section, not the root of the site: "The Blindspot should have this series of exploreables in its own separate section
   not at the root of the site. That way I can spin up other" explorables here as well. So `#/blind-spot` lists the nine pages, which live at `#/blind-spot/<id>`.
   Ours: the addresses first published, `#/explore/<id>`, still work; the home page has one card for the series; its pages link to the next one.

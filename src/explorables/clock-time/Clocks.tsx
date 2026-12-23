@@ -1,7 +1,7 @@
 // Time as clocks have it: two flashes, two twins, the clocks that flew around the world, the open question and the trip planner.
 
 import { useEffect, useRef, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { Key, Plot } from '../../ui/SmallPlot';
 import { useTheme } from '../../ui/theme';
 import { hashFor, writeHash } from '../../ui/urlState';
@@ -94,18 +94,18 @@ export function Flights() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'Time itself', says: 'Clocks track something that was there before anyone felt it. The feeling of time passing is what our brains make of it.',
+const VIEWS: Voices = {
+  found: { name: 'Time itself', says: 'Clocks track something that was there before anyone felt it. The feeling of time passing is what our brains make of it.',
     best: 'The clocks that flew came home disagreeing, by the predicted amount. No one felt it, and it happened all the same.',
     hard: 'The equations contain earlier and later, but no now, and nothing that passes. Is that missing from the world, or only from the equations?' },
-  { name: 'One change against another', says: 'A clock is something that repeats. Reading it compares one change with another, and that is all measured time is.',
+  made: { name: 'One change against another', says: 'A clock is something that repeats. Reading it compares one change with another, and that is all measured time is.',
     best: 'It is what every clock does, from water in a glass to an atom. Nothing more is needed to do physics.',
     hard: 'Somebody has to hold the last tick in mind to say that this is another one. What does that, if there are only ticks?' },
-  { name: 'The passing that we live', says: 'Passing comes first. We cut it into equal pieces so that we can count and share it.',
+  lived: { name: 'The passing that we live', says: 'Passing comes first. We cut it into equal pieces so that we can count and share it.',
     best: 'Every reading of every clock has been made by somebody living through it. Take the passing away and a clock is a pointer in a place.',
     hard: 'The universe had a long history before anyone lived through it. Did nothing pass then?' },
-];
-export const Stand = () => <OpenQuestion question="So what does a clock measure?" views={VIEWS} />;
+};
+export const Stand = () => <BlindSpotQuestion question="So what does a clock measure?" views={VIEWS} />;
 
 export function Planner() {
   const [trip, setTrip] = useState<Trip>(() => sharedTrip() ?? { home: 30, v: 0.9, age: 25 });

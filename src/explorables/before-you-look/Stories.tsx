@@ -1,7 +1,7 @@
 // Four stories about what happened between the source and the screen, and the game that no hidden answers can win.
 
 import { useMemo, useState } from 'react';
-import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { useCanvas } from '../../ui/hooks/useCanvas';
 import { useTheme, withAlpha } from '../../ui/theme';
 import { Figure, Goal } from '../../ui/widgets';
@@ -102,15 +102,15 @@ export function Game() {
   );
 }
 
-const VIEWS: View[] = [
-  { name: 'What is there', says: 'The wave, or something behind it, is what matter is. It is there and doing what it does whether or not anyone looks.',
+const VIEWS: Voices = {
+  found: { name: 'What is there', says: 'The wave, or something behind it, is what matter is. It is there and doing what it does whether or not anyone looks.',
     best: 'Two of the four stories show that it can be done. And the detector does its work when nobody reads it.',
     hard: 'The pictures disagree about nearly everything except the dots. If the dots can\'t decide between them, what makes one of them true?' },
-  { name: 'What happens between', says: 'Physics describes what matter does in the situations we put it in. Leave out the situation and nothing definite is left to describe.',
-    best: 'What you find depends on what you set up, in an exact and tested way. It is hard to get that from something that was simply there.',
-    hard: 'Stars shone before anyone set anything up. What situation were they in?' },
-  { name: 'What to expect', says: 'The wave is a guide for whoever uses it: what to expect if you do this or that. It isn\'t a picture of anything.',
+  made: { name: 'What to expect', says: 'The wave is a guide for whoever uses it: what to expect if you do this or that. It isn\'t a picture of anything.',
     best: 'The puzzle of the wave that suddenly changes goes away. When you learn something, your odds change, and that is all.',
     hard: 'Everyone who uses the theory well ends up with the same odds. Why, if they aren\'t about something we share?' },
-];
-export const Stand = () => <OpenQuestion question="So what is the wave about?" views={VIEWS} />;
+  lived: { name: 'What happens between', says: 'Physics describes what matter does in the situations we put it in. Leave out the situation and nothing definite is left to describe.',
+    best: 'What you find depends on what you set up, in an exact and tested way. It is hard to get that from something that was simply there.',
+    hard: 'Stars shone before anyone set anything up. What situation were they in?' },
+};
+export const Stand = () => <BlindSpotQuestion question="So what does the wave describe?" views={VIEWS} />;
