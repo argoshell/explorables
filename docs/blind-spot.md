@@ -157,6 +157,17 @@ Built to the plan below. Choices, not yet reviewed:
 - The bumps and dents are an old demonstration; Ramachandran (1988) is further reading, not read. The fog numbers are ours.
 - Read in abstract: Chapman, McBeath, Clark; Fink and others in abstract and introduction.
 
+## Page 8, built 2026-12-23 as `your-red`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- Ann and Ben are Locke's idea (1690), not the authors'. The essay speaks of qualia, but its own argument is about what science sets aside at the start.
+- The page then shows that Ben could have been caught: the vivid colors differ in lightness, and every swap of the ring is given away by some pair. That
+  cuts against the usual telling of the story, and the reply is given too.
+- The hard words are "quale" and "Hempel's dilemma"; the second is put as three meanings of "physical". The wording of the three is ours.
+- The afterimage has a disc on white, in dark mode as well, because the effect needs it. "Nothing" is one of the answers offered.
+- Read: Byrne's and Van Gulick's articles in part, Locke's section. Nagel is further reading, known from its abstract.
+
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
 Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open

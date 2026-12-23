@@ -68,3 +68,13 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
   in still air and in wind, a ball out of sight, a wind too strong to outrun, and 4,368 still-air hits in which watching never does worse.
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached, with balls caught by pressing the buttons from what the bar shows
   and nothing else; a shared hit opens at the sandbox. No console errors.
+
+- The slowed-down check found hitches of 50 to 72 ms, in 9 runs of 12, when the first goal was reached. A trace showed the browser looking for a font
+  with a check mark in it. Goals on every page now draw the mark. Don't let a figure's change bring in a character the page hasn't used.
+
+## `your-red`, 2026-12-23
+
+- 5 tests: Ben never misnames anything; no swap of the ring changes a name or a likeness; the lightness of colors against the standard; the question
+  that tells Ann and Ben apart; and that of 23 swaps the hardest to catch is one mirrored one, given away by 8 pairs of 66.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared swap opens at the sandbox. No console errors.
+- Whether the afterimage is strong enough on an ordinary screen has not been tried with people.

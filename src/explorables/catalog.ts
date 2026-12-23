@@ -58,6 +58,11 @@ export const explorables: Explorable[] = [
     subtitle: 'Is the world you see a model in your brain? Try catching something without one.',
     load: () => import('./catch-a-ball/CatchABall').then((m) => m.CatchABall),
   },
+  {
+    id: 'your-red', title: 'Is your red my red?', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'Two people see opposite colors and give the same answers. Could anyone ever tell?',
+    load: () => import('./your-red/YourRed').then((m) => m.YourRed),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

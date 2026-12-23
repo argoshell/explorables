@@ -26,8 +26,15 @@ export const image = (h: Hit, t: number, x: number) => { const [bx, by] = ball(h
 export const rate = (h: Hit) => image(h, LOOK, h.start) / LOOK;
 
 export type Fielder = 'watches' | 'works it out';
-/** Where a fielder is, every hundredth of a second. */
+const kept = new Map<string, number[]>();
+/** Where a fielder is, every hundredth of a second. The last few runs are kept, since a figure asks for each several times. */
 export function play(h: Hit, who: Fielder): number[] {
+  const key = [who, h.out, h.up, h.start, h.wind, h.hidden].join(), old = kept.get(key);
+  if (old) return old;
+  if (kept.size > 7) kept.clear();
+  const xs = run(h, who); kept.set(key, xs); return xs;
+}
+function run(h: Hit, who: Fielder): number[] {
   const T = flight(h), n = Math.round(T / STEP), c = rate(h), xs = [h.start]; let x = h.start, v = 0;
   for (let i = 1; i <= n; i++) {
     const t = i * STEP;

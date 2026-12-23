@@ -18,11 +18,13 @@ export function Bumps() {
     <>
       <Figure caption={<>Some of these look like bumps, and some like dents. Turn the picture around, and watch one of them.</>}>
         <h3 className="xp-panel-title">Bumps and dents</h3>
+        <div style={{ overflow: 'hidden' }}>
         <svg viewBox="0 0 400 210" width="100%" style={{ display: 'block', maxWidth: 520, margin: '0 auto', transform: turned ? 'rotate(180deg)' : undefined, transition: 'transform 0.9s' }} role="img" aria-label="Twelve gray discs. Those that are lighter at the top look like bumps, the others like dents.">
           <defs>{[0, 1].map((k) => <linearGradient key={k} id={`cb-shade-${k}`} x1="0" y1={k ? 0 : 1} x2="0" y2={k ? 1 : 0}><stop offset="0" stopColor="rgb(238 238 238)" /><stop offset="1" stopColor="rgb(70 70 70)" /></linearGradient>)}</defs>
           <rect width={400} height={210} rx={8} fill="rgb(150 150 150)" />
           {UP.map((k, i) => <circle key={i} cx={65 + (i % 4) * 90} cy={42 + Math.floor(i / 4) * 63} r={24} fill={`url(#cb-shade-${k})`} />)}
         </svg>
+        </div>
         <div className="xp-controls"><button className="btn" onClick={() => { setTurned(!turned); setUsed(true); }}>Turn it around</button></div>
       </Figure>
       <Goal done={used}>Turn a bump into a dent.</Goal>
@@ -120,7 +122,7 @@ function Paths({ h }: { h: Hit }) {
         draw={({ line }) => { line(pts(0, hid), theme.series[1]); if (hid < T) line(pts(hid, T), theme.series[1], { dash: true, width: 1 }); }} />
       <Plot height={190} xr={[0, far]} yr={[0, T]} xLabel="meters from the batter" yLabel="time (seconds)" label={`Watching ends at ${a.at(-1)!.toFixed(0)}, working it out at ${b.at(-1)!.toFixed(0)} meters`} deps={[h]}
         draw={({ line, dots }) => {
-          const run = (xs: number[]) => xs.filter((_, i) => i % 8 === 0 || i === xs.length - 1).map((x, i, all): [number, number] => [x, i === all.length - 1 ? T : i * 8 * STEP]);
+          const run = (xs: number[]) => xs.filter((_, i) => i % 16 === 0 || i === xs.length - 1).map((x, i, all): [number, number] => [x, i === all.length - 1 ? T : i * 16 * STEP]);
           line(run(b), theme.series[2]); line(run(a), theme.series[0]); dots([[end, T]], theme.series[1], { r: 6, alpha: 1 });
         }} />
       <Key items={[{ label: 'the ball', color: theme.series[1], line: true }, { label: 'the one who watches', color: theme.series[0], line: true }, { label: 'the one who works it out', color: theme.series[2], line: true }]} />

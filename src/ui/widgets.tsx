@@ -165,7 +165,8 @@ export function Goal({ done, hint, children }: { done: boolean; hint?: ReactNode
   }, [done]);
   return (
     <div className={`xp-goal${done ? ' done' : ''}`} aria-live="polite">
-      <span className="xp-goal-mark" aria-hidden>{done ? '✓' : '○'}</span>
+      {/* Drawn, not typed: the first check mark on a page sent the browser looking for a font, for 30 to 40 ms on a slow phone */}
+      <svg className="xp-goal-mark" aria-hidden viewBox="0 0 14 14" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={done ? 2.4 : 1.6} strokeLinecap="round" strokeLinejoin="round">{done ? <path d="M2,7.5 L5.5,11 L12,3" /> : <circle cx={7} cy={7} r={5} />}</svg>
       <span>
         <span ref={text}>{children}</span>
         {hint && !done && !showHint && <> <button className="xp-hint-btn" onClick={() => setShowHint(true)}>Hint</button></>}
