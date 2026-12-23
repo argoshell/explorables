@@ -1,6 +1,9 @@
 # Decisions
 
 ## Decided by Jason
+- 2026-12-23: a series has its own section, not the root of the site: "The Blindspot should have this series of exploreables in its own separate section
+  not at the root of the site. That way I can spin up other" explorables here as well. So `#/blind-spot` lists the nine pages, which live at `#/blind-spot/<id>`.
+  Ours: the addresses first published, `#/explore/<id>`, still work; the home page has one card for the series; its pages link to the next one.
 - 2026-12-22: "I want to create some more one-off explorables on a separate site from the bbe web apps, but using the same rules and
   principles", in a repository under the jasonayoder account, published with GitHub Pages.
 - 2026-12-22: "Go ahead and make it accessible from argoshell and we can move it later to jasonayoder. Push it and activate githubpages".

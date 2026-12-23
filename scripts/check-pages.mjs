@@ -1,4 +1,4 @@
-// Opens the home page and every explorable at desktop and phone width, scrolls through, changes every scrubbable
+// Opens the home page, each series' page and every explorable at desktop and phone width, scrolls through, changes every scrubbable
 // number, and reports console errors, sideways overflow and main-thread long tasks (> 50 ms). Saves full-page
 // screenshots in shots/. Exits with an error if anything is wrong.
 //   npm run build && npm run preview            then: npm run check
@@ -31,14 +31,16 @@ async function open(route, phone) {
   return { ctx, page, errors, long: () => page.evaluate(() => window.__long.splice(0)) };
 }
 
-const home = await open('#/', false);
-const found = await home.page.$$eval('a[href^="#/explore/"]', (as) => as.map((a) => a.getAttribute('href')));
-await home.ctx.close();
-const routes = only ? [`#/explore/${only}`] : ['#/', ...found];
+// The cards on the home page, then those on each series' page
+const cards = async (route) => { const v = await open(route, false), to = await v.page.$$eval('a.xh-card', (as) => as.map((a) => a.getAttribute('href'))); await v.ctx.close(); return to; };
+const all = ['#/'];
+for (const to of await cards('#/')) all.push(to, ...(to.split('/').length === 2 ? await cards(to) : []));
+const routes = only ? all.filter((r) => r.endsWith(`/${only}`)) : all;
+if (!routes.length) { console.log(`no page ${only}`); bad++; }
 
 for (const route of routes) for (const phone of [false, true]) {
   const { ctx, page, errors, long } = await open(route, phone);
-  const name = `${route.replace(/^#\/(explore\/)?/, '') || 'home'}-${phone ? 'phone' : 'desktop'}`;
+  const name = `${route.replace(/^#\/(.*\/)?/, '') || 'home'}-${phone ? 'phone' : 'desktop'}`;
   await page.waitForTimeout(500 * throttle);
   const loading = await long();
   const height = await page.evaluate(() => document.body.scrollHeight);

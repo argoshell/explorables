@@ -2,7 +2,7 @@
 // that shows where the reader is.
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { explorableById } from '../explorables/catalog';
+import { explorableById, pagesOf, routeOf, seriesById } from '../explorables/catalog';
 import { markVisited } from './progress';
 import { Rich } from './Rich';
 import { reducedMotion } from './useLive';
@@ -25,10 +25,12 @@ export function Article({ id, sections, children }: { id: string; sections: Sect
   }, [sections]);
   const go = (to: string) => document.getElementById(to)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (!entry) throw new Error(`No explorable ${id} in the catalog`);
+  const group = seriesById(entry.series), pages = group ? pagesOf(group.id) : [], at = pages.indexOf(entry), next = pages[at + 1];
+  const home = group ? `#/${group.id}` : '#/';
   return (
     <div className="xp">
       <nav className="xp-toc" aria-label="Contents">
-        <a className="xp-back" href="#/">← All explorables</a>
+        <a className="xp-back" href={home}>← {group ? group.title : 'All explorables'}</a>
         <ol>
           {sections.map((s, k) => (
             <li key={s.id}><button className={active === s.id ? 'on' : ''} aria-current={active === s.id ? 'step' : undefined} onClick={() => go(s.id)}>
@@ -39,13 +41,18 @@ export function Article({ id, sections, children }: { id: string; sections: Sect
       </nav>
       <article className="xp-article">
         <header className="xp-head">
-          <div className="xp-kicker">{entry.draft && <span className="xp-draft">Draft</span>}Explorable explanation{entry.source && <> · <Rich text={entry.source} /></>}</div>
+          <div className="xp-kicker">{entry.draft && <span className="xp-draft">Draft</span>}{group ? `${group.title}, page ${at + 1} of ${pages.length}` : 'Explorable explanation'}{entry.source && <> · <Rich text={entry.source} /></>}</div>
           <h1>{entry.title}</h1>
           <p className="xp-subtitle"><Rich text={entry.subtitle} /></p>
           {entry.draft && <p className="xp-draft-note">A first draft, not yet reviewed: its text, figures and checks may still change.</p>}
         </header>
         {children}
-        <footer className="xp-end"><a className="xp-end-back" href="#/">← Back to all explorables</a></footer>
+        <footer className="xp-end">
+          {next && <a className="xp-next" href={`#/${routeOf(next)}`}>
+            <span className="xp-next-k">Next in the series</span><span className="xp-next-title">{next.title}</span><span className="xp-next-sub"><Rich text={next.subtitle} /></span>
+          </a>}
+          <a className="xp-end-back" href={home}>← Back to {group ? group.title : 'all explorables'}</a>
+        </footer>
       </article>
     </div>
   );

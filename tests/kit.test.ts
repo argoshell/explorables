@@ -54,6 +54,8 @@ describe('progress', () => {
 
   it('knows the page from the address', () => {
     expect(explorableIdFromHash('#/explore/tides?s=abc')).toBe('tides');
+    expect(explorableIdFromHash('#/blind-spot/your-red')).toBe('your-red');
+    expect(explorableIdFromHash('#/blind-spot')).toBeNull();
     expect(explorableIdFromHash('#/')).toBeNull();
   });
 });

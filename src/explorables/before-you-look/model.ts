@@ -3,7 +3,7 @@
 import { Rng } from '../../sim/rng';
 import type { Range } from '../../ui/useShared';
 
-export const PAGE = 'explore/before-you-look';
+export const PAGE = 'blind-spot/before-you-look';
 
 /** How clear the bands are, from 0 to 1, if a detector names the right path with probability `right` (Englert, 1996). */
 export const clearness = (right: number) => Math.sqrt(Math.max(0, 1 - (2 * right - 1) ** 2));

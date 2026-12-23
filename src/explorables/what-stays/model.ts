@@ -4,7 +4,7 @@
 import { Rng } from '../../sim/rng';
 import type { Range } from '../../ui/useShared';
 
-export const PAGE = 'explore/what-stays';
+export const PAGE = 'blind-spot/what-stays';
 export const N = 96, DU = 0.16, DV = 0.08;
 /** The rates at which food comes in and V goes out. At these, spots grow and divide. */
 export const FEED = 0.0367, LOSS = 0.0649;

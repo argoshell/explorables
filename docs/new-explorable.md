@@ -22,7 +22,9 @@ answers in `docs/DECISIONS.md` and the plan in `docs/PLAN.md`. Then work autonom
 3. Slow computations: a job in `src/jobs.ts`, and a case for it in `tests/kit.test.ts`.
 4. Data from long runs: `scripts/<id>-*.ts` writes JSON into the page's folder and records the command. Temporary scripts are named
    `scripts/.<name>.tmp.*` and never committed.
-5. An entry in `src/explorables/catalog.ts`, with `draft: true` until Jason has reviewed it.
+5. An entry in `src/explorables/catalog.ts`, with `draft: true` until Jason has reviewed it. A page on its own lives at `#/explore/<id>` and gets a card on the home page.
+   For pages that belong together, add an entry to `series` in the same file and give each page its `series`: they live at `#/<series>/<id>`, are
+   listed on the series' own page in the catalog's order, and share one card on the home page.
 
 Page structure:
 

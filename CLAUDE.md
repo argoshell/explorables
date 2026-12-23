@@ -25,7 +25,7 @@ Record decisions, plans and test results in those files as they happen, in the s
 
 - `src/explorables/<id>/`: one folder per page, self-contained: the page, its figures, `model.ts` (its math, no DOM or React) and any
   data. A page never imports from another page's folder; what two pages need moves to `src/ui/` or `src/sim/`.
-- `src/explorables/catalog.ts`: the list of pages. An entry there is all the registration a page needs.
+- `src/explorables/catalog.ts`: the list of series and pages. An entry there is all the registration a page needs. A series has its own page at `#/<series>`.
 - `src/explorables/_example/`: a small worked example of the kit to copy from. Never published.
 - `src/ui/`: the kit: `Article`/`Section`, `widgets.tsx` (`Scrub`, `Predict`, `Goal`, `Act`, `Aside`, `Figure`, `WhenNear`), `useLive`
   and `views.tsx` for live figures, `useCanvas` and `plot.ts` for drawing, `useJob`, `Sources`, theme tokens.

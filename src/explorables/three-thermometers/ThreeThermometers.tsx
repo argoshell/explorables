@@ -167,7 +167,7 @@ export function ThreeThermometers() {
             moments. The words for how it feels are ours, set by how far the skin moves from 33 degrees.</p>
         </Aside>
         <Stand />
-        <p>In <a href="#/explore/frictionless-slope">the frictionless slope</a>, the ideal was known, and every run fell short of it. Here nobody ever held the right answer up against the
+        <p>In <a href="#/blind-spot/frictionless-slope">the frictionless slope</a>, the ideal was known, and every run fell short of it. Here nobody ever held the right answer up against the
           thermometers. Does that make you more inclined to think that temperature was found, or that it was made? Or is that the wrong choice to offer?</p>
       </Section>
 

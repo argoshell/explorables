@@ -2,7 +2,7 @@
 
 import type { Range } from '../../ui/useShared';
 
-export const PAGE = 'explore/fish-in-the-bowl';
+export const PAGE = 'blind-spot/fish-in-the-bowl';
 const DEG = 180 / Math.PI;
 
 /** The sum of the angles of a triangle with equal sides, on a world this far around. */

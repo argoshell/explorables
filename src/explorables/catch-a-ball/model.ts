@@ -2,7 +2,7 @@
 
 import type { Range } from '../../ui/useShared';
 
-export const PAGE = 'explore/catch-a-ball';
+export const PAGE = 'blind-spot/catch-a-ball';
 
 // ---- a guess: what is expected and what the eyes say, each weighed by how sharp it is
 

@@ -86,3 +86,9 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared rule opens at the sandbox. No console errors.
 - Known and left: when the first figure of `clock-time` scrolls into view, laying out its text takes about 48 ms with the processor slowed four times. That
   is at the limit, so the slowed-down check reports it now and then (2 of about 20 runs). It happens once per visit.
+
+## The series section, 2026-12-23
+
+- Tests: every page of a series is under its address, writes its settings there, and links only to addresses that exist; first addresses are sent on.
+- In a browser: an old shared link opens at the new address with its settings; next, back to the series, and the browser's own back; dark mode.
+- `npm run check` now follows the cards from the home page to each series and its pages: 22 ok at normal speed and slowed down.

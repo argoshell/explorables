@@ -3,7 +3,7 @@
 import type { Range } from '../../ui/useShared';
 import { Rng } from '../../sim/rng';
 
-export const PAGE = 'explore/one-number';
+export const PAGE = 'blind-spot/one-number';
 
 // ---- the sea. Fish are counted in percent of a full sea
 

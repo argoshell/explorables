@@ -8,7 +8,7 @@ import { LIQUIDS, type Liquid } from './model';
 export const liquidColor = (t: Theme): Record<Liquid, string> => ({ mercury: t.text2, alcohol: t.series[7], water: t.series[0] });
 export const airColor = (t: Theme) => t.series[2];
 
-export const PAGE = 'explore/three-thermometers';
+export const PAGE = 'blind-spot/three-thermometers';
 
 /** The sandbox: the two tubs the thermometers are marked in, and the one to trust. */
 export interface Box { lo: number; hi: number; trust: Liquid }

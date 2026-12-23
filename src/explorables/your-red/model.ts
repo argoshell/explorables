@@ -2,7 +2,7 @@
 
 import type { Range } from '../../ui/useShared';
 
-export const PAGE = 'explore/your-red';
+export const PAGE = 'blind-spot/your-red';
 export const COLORS = ['red', 'orange', 'yellow', 'lime', 'green', 'sea green', 'cyan', 'sky blue', 'blue', 'violet', 'magenta', 'pink'];
 export const N = COLORS.length;
 export const paint = (i: number) => `hsl(${i * 30} 100% 50%)`;

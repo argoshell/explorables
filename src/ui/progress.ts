@@ -41,9 +41,9 @@ function update(f: (p: Progress) => void, s: Store | null = store()): void {
 
 const entry = (p: Progress, id: string) => (p[id] ??= { visited: false, goals: {} });
 
-/** The explorable a hash route shows, e.g. '#/explore/tides' gives 'tides'. */
+/** The explorable a hash route shows, e.g. '#/explore/tides' or '#/seas/tides' gives 'tides'. */
 export function explorableIdFromHash(hash: string): string | null {
-  return /^#\/explore\/([a-z0-9-]+)/.exec(hash)?.[1] ?? null;
+  return /^#\/[a-z0-9-]+\/([a-z0-9-]+)/.exec(hash)?.[1] ?? null;
 }
 
 export function markVisited(id: string, s?: Store | null): void {

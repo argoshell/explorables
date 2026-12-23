@@ -8,7 +8,7 @@ export const runColor = (t: Theme) => t.series[1];
 export const lawColor = (t: Theme) => t.series[0];
 export const mineColor = (t: Theme) => t.series[2];
 
-export const PAGE = 'explore/frictionless-slope';
+export const PAGE = 'blind-spot/frictionless-slope';
 
 /** The sandbox's settings: a setup, and how many balls to roll over each distance. */
 export interface Box extends Setup { n: number }

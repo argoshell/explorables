@@ -103,7 +103,7 @@ export function ClockTime() {
             and the same thing holds for them in principle.</p>
         </Aside>
         <Stand />
-        <p>In <a href="#/explore/three-thermometers">three thermometers</a>, hands gave way to tubes, and nobody misses the hands. Is it the same with time? Or is there something about passing that no better
+        <p>In <a href="#/blind-spot/three-thermometers">three thermometers</a>, hands gave way to tubes, and nobody misses the hands. Is it the same with time? Or is there something about passing that no better
           clock could ever replace?</p>
       </Section>
 

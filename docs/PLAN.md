@@ -4,7 +4,7 @@
 
 - 2026-12-22: the site: the kit from BBE-web-education (at commit ff9e56f) made independent of its subject, a home page, an unpublished
   example page, tests, a browser check, and the deploy workflow.
-- 2026-12-23: a series of nine pages on *The Blind Spot*, in the order of the book.
+- 2026-12-23: a series of nine pages on *The Blind Spot*, in the order of the book, in its own section at `#/blind-spot`.
 
 ## Next
 

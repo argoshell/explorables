@@ -4,7 +4,7 @@
 import { Rng } from '../../sim/rng';
 import { parseHash } from '../../ui/urlState';
 
-export const PAGE = 'explore/clock-time';
+export const PAGE = 'blind-spot/clock-time';
 
 export const gamma = (v: number) => 1 / Math.sqrt(1 - v * v);
 

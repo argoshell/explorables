@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { explorables } from '../src/explorables/catalog';
+import { explorables, movedHash, pagesOf, routeOf, series } from '../src/explorables/catalog';
 
 const ROOT = 'src/explorables';
 const folder = (id: string) => join(ROOT, id === 'example' ? '_example' : id);
@@ -17,6 +17,16 @@ describe('catalog', () => {
     const folders = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(ROOT, d.name));
     expect(folders.sort()).toEqual(ids.map(folder).sort());
   });
+  it('puts every page of a series in one that exists, under its address', () => {
+    for (const e of explorables) if (e.series) expect(series.map((s) => s.id)).toContain(e.series);
+    for (const s of series) { expect(s.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/); expect(s.id).not.toBe('explore'); expect(pagesOf(s.id).length).toBeGreaterThan(1); }
+    expect(pagesOf('blind-spot')).toHaveLength(9);
+  });
+  it('sends the first addresses of the series on to the new ones, settings and all', () => {
+    expect(movedHash('#/explore/your-red')).toBe('#/blind-spot/your-red');
+    expect(movedHash('#/explore/your-red?s=eyJ0-_x')).toBe('#/blind-spot/your-red?s=eyJ0-_x');
+    for (const h of ['#/', '#/blind-spot', '#/blind-spot/your-red', '#/explore/nothing', '']) expect(movedHash(h)).toBeNull();
+  });
 });
 
 describe.each(explorables)('$id', (e) => {
@@ -28,6 +38,11 @@ describe.each(explorables)('$id', (e) => {
     expect(e.title && e.subtitle).toBeTruthy();
     expect(typeof await e.load()).toBe('function');
     expect(text).toContain(`<Article id="${e.id}"`);
+    // The address it writes its settings to, if it has any, is its own
+    const own = /PAGE = '([^']+)'/.exec(text);
+    if (own) expect(own[1]).toBe(routeOf(e));
+    // Links to other pages go to where they are now
+    for (const [, to] of text.matchAll(/href="#\/([^"?]+)/g)) expect(explorables.map(routeOf)).toContain(to);
   });
 
   it('lists its sources', () => {
