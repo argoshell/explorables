@@ -25,7 +25,7 @@ const WORKS: Work[] = [
   { authors: 'H. Bergson', year: '1889', title: '*Time and Free Will*', venue: 'Translated by F. L. Pogson, 1910', url: 'https://www.gutenberg.org/ebooks/56852' },
   { authors: 'J. C. Hafele and R. E. Keating', year: '1972', title: 'Around-the-world atomic clocks: observed relativistic time gains', venue: '*Science* 177(4044): 168–170', url: 'https://doi.org/10.1126/science.177.4044.168' },
   { authors: 'J. C. Hafele and R. E. Keating', year: '1972', title: 'Around-the-world atomic clocks: predicted relativistic time gains', venue: '*Science* 177(4044): 166–168', url: 'https://doi.org/10.1126/science.177.4044.166' },
-  { authors: 'L. Lawlor and V. Moulard-Leonard', year: 'undated', title: 'Henri Bergson', venue: '*Stanford Encyclopedia of Philosophy*', url: 'https://plato.stanford.edu/entries/bergson/' },
+  { authors: 'L. Lawlor and V. Moulard-Leonard', year: '2025', title: 'Henri Bergson', venue: '*Stanford Encyclopedia of Philosophy*', url: 'https://plato.stanford.edu/entries/bergson/' },
 ];
 
 export function ClockTime() {

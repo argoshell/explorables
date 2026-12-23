@@ -115,6 +115,16 @@ two flashes and two twins, the authors' swap, then the test: the 1971 clock flig
 - Not read: *Duration and Simultaneity*, the book's chapter, Canales (2015).
 - The film and its lesson (an arrow isn't a passing) are ours, and so is the critics' last word after it.
 
+## Page 4, built 2026-12-23 as `before-you-look`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- Bohm's paths are computed, for two Gaussian packets; the tests check that they keep the wave's probability and end in its bands.
+- The game is the CHSH game. Hensen and others (2015) report S = 2.42 ± 0.20; the share of rounds won is 1/2 + S/8, so 80% ± 2.5.
+- The costs listed for each interpretation go beyond the essay, and draw on the Stanford entries. Theories in which the wave really collapses are only
+  mentioned. The replies for each side in the last part are ours.
+- Read in abstract only: Tonomura (1989), Hensen (2015). Englert (1996) and Philippidis (1979) are further reading, not read.
+
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
 Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open

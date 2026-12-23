@@ -39,3 +39,9 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
   measurements against their predictions, and the film (one ball gives nothing away; forty do; it obeys the same law backwards).
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached, including three films of forty balls called in a row by counting
   the balls on the left at the start. A shared trip opens at the trip. No console errors. The sound was not listened to.
+
+## `before-you-look`, 2026-12-23
+
+- 7 tests: the trade between path and bands, dots landing with the stated chances, Bohm's velocity against the continuity equation, his paths against the
+  wave's final odds, all 16 plans of the game (none beats 75%), and the 2015 measurement against 75% and the quantum limit.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared bench opens at the bench. No console errors.
