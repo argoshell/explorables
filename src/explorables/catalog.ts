@@ -63,6 +63,11 @@ export const explorables: Explorable[] = [
     subtitle: 'Two people see opposite colors and give the same answers. Could anyone ever tell?',
     load: () => import('./your-red/YourRed').then((m) => m.YourRed),
   },
+  {
+    id: 'one-number', title: 'The most you can take', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'A sea run by one number, and a planet of daisies that nobody runs.',
+    load: () => import('./one-number/OneNumber').then((m) => m.OneNumber),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

@@ -168,6 +168,17 @@ Built to the plan below. Choices, not yet reviewed:
 - The afterimage has a disc on white, in dark mode as well, because the effect needs it. "Nothing" is one of the answers offered.
 - Read: Byrne's and Van Gulick's articles in part, Locke's section. Nagel is further reading, known from its abstract.
 
+## Page 9, built 2026-12-23 as `one-number`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- The authors' text here is thin: a few paragraphs of the interview. The fishery, the daisies and the replies are ours.
+- The order is: a correct number for a sea that doesn't exist; the swap; a planet nobody runs; then a better rule that works, and fails when the count is wrong.
+- The third objection asks whether philosophy was the cause at all. The third view of the closing question, "Power, not ideas", is ours too.
+- The page ends with a short look back at the nine pages, and says that the question is left with the reader.
+- Sources: the ozone report was read in part. Hilborn, Walters and Maguire are known from search summaries of their abstracts, Larkin from what others say of it, and the cod
+  story from Wikipedia, which the page says. Someone with access should check the four papers.
+
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
 Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open

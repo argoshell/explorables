@@ -4,12 +4,12 @@
 
 - 2026-12-22: the site: the kit from BBE-web-education (at commit ff9e56f) made independent of its subject, a home page, an unpublished
   example page, tests, a browser check, and the deploy workflow.
+- 2026-12-23: a series of nine pages on *The Blind Spot*, in the order of the book.
 
 ## Next
 
-- A series on *The Blind Spot*, one page at a time: outline and proposals in `docs/blind-spot.md`. Page 1 is live as a draft and waits for
-  Jason's review. Page 2 is live as a
-  draft. Pages 3 to 9 are being built in order and published as drafts (Jason, 2026-12-23), for him to review once they are up.
+- Jason reviews the nine pages of the series on *The Blind Spot*, all live as drafts. What was chosen on each, and what wasn't read, is in
+  `docs/blind-spot.md`. When a page is approved, take off its `draft` mark in `src/explorables/catalog.ts`.
 - Move the repository to jasonayoder: transfer it (Settings, Transfer ownership), accept as jasonayoder, check that argoshell can still push
   and that Pages is still on with source GitHub Actions. Then replace `argoshell` in the addresses in `src/ui/Feedback.tsx`, `README.md`,
   `CLAUDE.md` and `.github/ISSUE_TEMPLATE/`, and push. GitHub redirects the old repository address but not the old site address, so links
@@ -27,3 +27,4 @@
 | `what-stays` | draft, live since 2026-12-23 | The Blind Spot, page 6 |
 | `catch-a-ball` | draft, live since 2026-12-23 | The Blind Spot, page 7 |
 | `your-red` | draft, live since 2026-12-23 | The Blind Spot, page 8 |
+| `one-number` | draft, live since 2026-12-23 | The Blind Spot, page 9 |

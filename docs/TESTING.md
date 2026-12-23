@@ -78,3 +78,11 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
   that tells Ann and Ben apart; and that of 23 swaps the hardest to catch is one mirrored one, given away by 8 pairs of 66.
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared swap opens at the sandbox. No console errors.
 - Whether the afterimage is strong enough on an ordinary screen has not been tried with people.
+
+## `one-number`, 2026-12-23
+
+- 12 tests: the most a sea can replace; 7.5 a year empties 10 seas of 20 and 6 is the largest safe catch; a share does better, until the count is twice too
+  high; the daisies hold the planet between 19 and 31 degrees and then lose it at one percent more sun; and they don't come back at the same point.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared rule opens at the sandbox. No console errors.
+- Known and left: when the first figure of `clock-time` scrolls into view, laying out its text takes about 48 ms with the processor slowed four times. That
+  is at the limit, so the slowed-down check reports it now and then (2 of about 20 runs). It happens once per visit.
