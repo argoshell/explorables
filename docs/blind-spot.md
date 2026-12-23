@@ -135,6 +135,30 @@ Built to the plan below. Choices, not yet reviewed:
 - Comte's claim was read in his own French (Cours, volume 2, lesson 19).
 - Left out: Boltzmann brains, which the interview mentions, and inflation's detail. The page says little about how inflation leads to a multiverse.
 
+## Page 6, built 2026-12-23 as `what-stays`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- The dish is Gray and Scott's reaction at settings where spots divide (feed 0.0367, loss 0.0649), 96 squares across. A round spot left alone doesn't
+  divide; a cut one heals and then does. We found that while building, and it became the prediction question.
+- The authors' text on life is thin. The page says that the dish and the argument around it are ours, and that they might make the case differently.
+- Autopoiesis is told briefly, from an encyclopedia; the 1974 paper is further reading, not read. Thompson has written on it in *Mind in Life* (2007),
+  not read either and not cited.
+- Who does what in the list of living things is our judgment. By the five tests, a dry seed and a virus come out the same.
+- Read in abstract only: Pearson (1993). Lee and others (1994): title and record only.
+
+## Page 6, built 2026-12-23 as `what-stays`
+
+Built to the plan below. Choices, not yet reviewed:
+
+- The dish is Gray and Scott's reaction at settings where spots divide (feed 0.0367, loss 0.0649), 96 squares across. A round spot left alone doesn't
+  divide; a cut one heals and then does. We found that while building, and it became the prediction question.
+- The authors' text on life is thin. The page says that the dish and the argument around it are ours, and that they might make the case differently.
+- Autopoiesis is told briefly, from an encyclopedia; the 1974 paper is further reading, not read. Thompson has written on it in *Mind in Life* (2007),
+  not read either and not cited.
+- Who does what in the list of living things is our judgment. By the five tests, a dry seed and a virus come out the same.
+- Read in abstract only: Pearson (1993). Lee and others (1994): title and record only.
+
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
 Each keeps the shape of the first three: the reader does something, the authors' argument, the swap, objections with something to try, an open

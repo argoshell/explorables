@@ -48,6 +48,11 @@ export const explorables: Explorable[] = [
     subtitle: 'Nobody can step outside the universe to look at it. What can we know of the whole?',
     load: () => import('./fish-in-the-bowl/FishInTheBowl').then((m) => m.FishInTheBowl),
   },
+  {
+    id: 'what-stays', title: 'What stays', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'A spot in a dish heals, divides, and keeps none of its matter. So what is it?',
+    load: () => import('./what-stays/WhatStays').then((m) => m.WhatStays),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

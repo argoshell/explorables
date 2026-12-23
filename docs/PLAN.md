@@ -24,3 +24,5 @@
 | `clock-time` | draft, live since 2026-12-23 | The Blind Spot, page 3 |
 | `before-you-look` | draft, live since 2026-12-23 | The Blind Spot, page 4 |
 | `fish-in-the-bowl` | draft, live since 2026-12-23 | The Blind Spot, page 5 |
+| `what-stays` | draft, live since 2026-12-23 | The Blind Spot, page 6 |
+| `what-stays` | draft, live since 2026-12-23 | The Blind Spot, page 6 |

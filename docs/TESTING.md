@@ -53,3 +53,17 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared world opens at the sandbox. No console errors.
 - The slowed-down check found a 65 ms hitch on the phone, in 6 runs out of 6: the first `toLocaleString` loads the browser's number formats. The page
   now puts in its own commas, and 4 runs out of 4 were clean. Don't use `toLocaleString` in figures.
+
+## `what-stays`, 2026-12-23
+
+- 6 tests: a spot left alone stays one; cut, it heals, then there are two, then four; its first matter is gone at the same size; without food it dies;
+  stirring keeps every amount and nothing comes back; and what the lists can and can't tell apart.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared dish opens at the sandbox. No console errors.
+
+## `what-stays`, 2026-12-23
+
+- 7 tests: a spot left alone stays one; cut, it heals, then there are two, then four; its first matter is gone at the same size; without food it dies;
+  stirring keeps every amount and nothing comes back; and what the lists can and can't tell apart.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared dish opens at the sandbox. No console errors.
+- The first version grew its spots when the page opened, and the check found a freeze of 155 ms. The settled spot is now stored as a profile and
+  stamped in; a test compares it with one grown from a drop.
