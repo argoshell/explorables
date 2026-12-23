@@ -5,7 +5,8 @@ import { useTheme } from '../../ui/theme';
 import { useVisible } from '../../ui/useLive';
 import { Figure, Goal, HoldButton } from '../../ui/widgets';
 import { BOARD, FIRST, PARTS, rollTime, runs, type Run } from './model';
-import { Key, Plot } from './Plot';
+import { Plot } from '../../ui/SmallPlot';
+import { RunKey } from './RunKey';
 import { mineColor, runColor } from './settings';
 
 const NAMES: Record<number, string> = { 0.25: 'a quarter', 0.5: 'half', 0.75: 'three quarters', 1: 'the whole' };
@@ -120,7 +121,7 @@ export function Rolling() {
                 if (helped) dots(helpers.map((r) => [r.t, r.d]), runColor(theme));
                 dots(mine.map((r) => [r.t, r.d]), mineColor(theme), { r: 5.5, alpha: 0.9 });
               }} />
-            <Key items={[{ label: 'your runs', kind: 'mine' }, ...(helped ? [{ label: 'other people\'s runs', kind: 'run' as const }] : [])]} />
+            <RunKey items={[{ label: 'your runs', kind: 'mine' }, ...(helped ? [{ label: 'other people\'s runs', kind: 'run' as const }] : [])]} />
             <div className="xp-controls"><button className="btn small" onClick={() => setHelped(!helped)}>{helped ? 'Send the others home' : 'Ask ten others to time it too'}</button></div>
           </div>
         </div>

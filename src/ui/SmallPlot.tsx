@@ -1,15 +1,14 @@
-// A small plot for this page's figures: axes, a clip region, and a drawing function. One color, one meaning, everywhere on the
-// page: orange for runs, blue for the law, green for the reader's own.
+// A small plot: axes, a clip region, and a drawing function with helpers for dots, curves and lines. And a key to its colors.
 
-import { useCanvas } from '../../ui/hooks/useCanvas';
-import { drawXAxis, drawYTicks, linear, niceTicks, type Scale } from '../../ui/plot';
-import { useTheme, withAlpha, type Theme } from '../../ui/theme';
-import { lawColor, mineColor, runColor } from './settings';
+import { useCanvas } from './hooks/useCanvas';
+import { drawXAxis, drawYTicks, linear, niceTicks, type Scale } from './plot';
+import { useTheme, withAlpha, type Theme } from './theme';
 
 export interface Pen {
   ctx: CanvasRenderingContext2D; x: Scale; y: Scale; theme: Theme;
   dots: (pts: [number, number][], color: string, opts?: { r?: number; alpha?: number; ring?: boolean }) => void;
   curve: (f: (x: number) => number, from: number, to: number, color: string, opts?: { dash?: boolean; width?: number }) => void;
+  line: (pts: [number, number][], color: string, opts?: { dash?: boolean; width?: number }) => void;
 }
 
 export function Plot({ xr, yr, xLabel, yLabel, label, height = 230, draw, deps, bare }: {
@@ -46,6 +45,11 @@ export function Plot({ xr, yr, xLabel, yLabel, label, height = 230, draw, deps, 
         for (let i = 0; i <= 160; i++) { const v = from + ((to - from) * i) / 160; ctx.lineTo(x(v), y(f(v))); }
         ctx.stroke(); ctx.setLineDash([]);
       },
+      line: (pts, color, { dash, width = 2 } = {}) => {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash ? [6, 4] : []); ctx.beginPath();
+        for (const [a, b] of pts) ctx.lineTo(x(a), y(b));
+        ctx.stroke(); ctx.setLineDash([]);
+      },
     });
     ctx.restore();
   }, [theme, xr[0], xr[1], yr[0], yr[1], xLabel, yLabel, bare, ...deps]);
@@ -53,14 +57,12 @@ export function Plot({ xr, yr, xLabel, yLabel, label, height = 230, draw, deps, 
 }
 
 /** The key to a plot's colors. */
-export function Key({ items }: { items: { label: string; kind: 'run' | 'law' | 'mine'; line?: boolean }[] }) {
-  const theme = useTheme();
-  const color = { run: runColor(theme), law: lawColor(theme), mine: mineColor(theme) };
+export function Key({ items }: { items: { label: string; color: string; line?: boolean }[] }) {
   return (
     <div className="legend" style={{ marginTop: 4 }}>
       {items.map((i) => (
         <span key={i.label} className="chip">
-          <span className="swatch" style={{ background: color[i.kind], ...(i.line ? { height: 3, width: 16 } : { borderRadius: '50%' }) }} />{i.label}
+          <span className="swatch" style={{ background: i.color, ...(i.line ? { height: 3, width: 16 } : { borderRadius: '50%' }) }} />{i.label}
         </span>
       ))}
     </div>

@@ -7,7 +7,9 @@ import {
   averages, BOARD, excess, FIRST, GRIP_HEIGHT, gripNeeded, gripTime, lawDistance, lawTime, mean, PARTS, runs, SMOOTH, smoothed, UNTRIED,
   type Run,
 } from './model';
-import { Key, Plot } from './Plot';
+import { OpenQuestion, type View } from '../../ui/OpenQuestion';
+import { Plot } from '../../ui/SmallPlot';
+import { RunKey } from './RunKey';
 import { Board } from './Rolling';
 import { lawColor, PAGE, runColor, sharedSettings, type Box } from './settings';
 
@@ -46,7 +48,7 @@ export function Smoothing() {
               }} />
           </div>
         </div>
-        <Key items={[{ label: 'runs', kind: 'run' }, { label: 'the ideal: nothing holds the ball back', kind: 'law', line: true }]} />
+        <RunKey items={[{ label: 'runs', kind: 'run' }, { label: 'the ideal: nothing holds the ball back', kind: 'law', line: true }]} />
       </Figure>
       <Goal done={Math.abs(off) < 0.02} hint="Tap the roughness in the figure's caption, and bring it down.">Get the average within 2% of the ideal.</Goal>
     </>
@@ -78,7 +80,7 @@ export function Ladder() {
             if (step === 1) dots(xy(avg), runColor(theme), { r: 6, alpha: 0.95 });
             if (step === 2) dots(xy(smooth), lawColor(theme), { r: 6, ring: true });
           }} />
-        <Key items={[step < 2 ? { label: step === 0 ? 'runs' : 'averages of runs', kind: 'run' } : { label: 'the ideal', kind: 'law', line: step > 2 }]} />
+        <RunKey items={[step < 2 ? { label: step === 0 ? 'runs' : 'averages of runs', kind: 'run' } : { label: 'the ideal', kind: 'law', line: step > 2 }]} />
         <div className="xp-controls">
           <button className="btn" disabled={step === 0} onClick={() => setStep(step - 1)}>← Step back</button>
           <button className="btn" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>Next step →</button>
@@ -109,7 +111,7 @@ export function Untried() {
             dots(known, runColor(theme));
             for (const [h, rs] of Object.entries(tried)) dots(rs.map((r) => [Number(h), r.t]), runColor(theme));
           }} />
-        <Key items={[{ label: 'runs', kind: 'run' }, { label: 'what the law says', kind: 'law', line: true }]} />
+        <RunKey items={[{ label: 'runs', kind: 'run' }, { label: 'what the law says', kind: 'law', line: true }]} />
         <div className="xp-controls">
           <button className="btn" disabled={seen || !!mine} onClick={() => setTried({ ...tried, [height]: at(height) })}>Roll ten balls at {height} cubits</button>
         </div>
@@ -143,7 +145,7 @@ export function Grip() {
   );
 }
 
-const VIEWS: { name: string; says: string; best: string; hard: string }[] = [
+const VIEWS: View[] = [
   { name: 'Something real that friction hides', says: 'The law was true of the slope all along. Smoothing the board uncovers it.',
     best: 'It told you the time on a slope nobody had tried. It is hard to see how it could if it had nothing to do with how the world is.',
     hard: 'Which law? With no resistance the ball rolls; with no grip it slides. If friction hides one thing, why are there two?' },
@@ -155,23 +157,7 @@ const VIEWS: { name: string; says: string; best: string; hard: string }[] = [
     hard: 'Many tools could have been built. Why does this one work, and on slopes it was never fitted to?' },
 ];
 
-export function Stand() {
-  const [k, setK] = useState<number | null>(null);
-  return (
-    <div className="xp-predict" role="group" aria-label="What is the law about?">
-      <div className="xp-predict-q">So what is the law about?</div>
-      <div className="xp-predict-opts">
-        {VIEWS.map((v, i) => <button key={v.name} className="btn" aria-pressed={k === i} style={k === i ? { borderColor: 'var(--accent)', boxShadow: 'inset 0 0 0 1px var(--accent)' } : undefined} onClick={() => setK(i)}>{v.name}</button>)}
-      </div>
-      <div className="xp-predict-a" aria-live="polite">
-        {k === null ? <span className="muted">None of these is marked right. Try each one.</span> : <>
-          <p>{VIEWS[k].says}</p>
-          <p><b>For it:</b> {VIEWS[k].best}</p>
-          <p style={{ marginBottom: 0 }}><b>Harder to answer:</b> {VIEWS[k].hard}</p></>}
-      </div>
-    </div>
-  );
-}
+export const Stand = () => <OpenQuestion question="So what is the law about?" views={VIEWS} />;
 
 export function Sandbox() {
   const [box, setBox] = useState<Box>(() => sharedSettings() ?? { ...FIRST, n: 10 });
@@ -203,7 +189,7 @@ export function Sandbox() {
             curve((t) => lawDistance(t, box.height), 0, end, lawColor(theme));
             dots(rs.map((r) => [r.t, r.d]), runColor(theme));
           }} />
-          <Key items={[{ label: 'runs', kind: 'run' }, { label: 'the law', kind: 'law', line: true }]} />
+          <RunKey items={[{ label: 'runs', kind: 'run' }, { label: 'the law', kind: 'law', line: true }]} />
         </div>
       </div>
       <div className="xp-controls">

@@ -58,7 +58,19 @@ Question: Galileo's law describes a slope with no friction. Nobody has ever seen
    real? Do working scientists make this mistake at all? The reader places their own answer.
 6. **Sandbox.** Slope, friction, timing error.
 
-## Page 2, proposal (2026-12-23, waits for Jason)
+## Page 2, built 2026-12-23 as `three-thermometers`
+
+Built to the proposal below. Choices, not yet reviewed:
+
+- The reader is left undecided again; the closing question has three answers, none marked right.
+- Added: the water thermometer near freezing, where a hand catches a thermometer out. That makes the climb go both ways.
+- Added to De Luc's mixtures: the reader changes his assumption about water, and another liquid wins.
+- The glass expands by 2.7e-5 per degree (ours). With it, the water thermometer reads 26 at 50, as in Chang's table; without it, 28.
+- The alcohol curve is a quadratic drawn to fit Chang's 44. It is within 2 degrees of one from handbook expansion coefficients.
+- The lecture notes call Regnault's stray gas "sulfuric acid"; Kelvin (1848) says sulphurous acid. The page says only "another gas".
+- The study of the palm (Filingeri and others, 2017) was read in abstract only.
+
+### The proposal
 
 Question: put a mercury, an alcohol and a water thermometer in the same tub. They read 50, 44 and 26. Which one is right, and how would you find out
 without a thermometer you already trust?
@@ -90,5 +102,4 @@ Sources so far:
   Mercury, alcohol, water at 25: 25, 22, 5; at 50: 50, 44, 26; at 75: 75, 70, 57.
 - Our own check from the density of water (Kell 1975, https://doi.org/10.1021/je60064a005; formula from memory, verify it): a water thermometer in
   glass that doesn't expand reads 6, 28 and 59 where Chang's table has 5, 26 and 57, and falls to -0.3 at 4 degrees.
-- Still to find: a study of the two-hands effect with numbers for the figure, and the heat flow for the spoon and the board.
 - Not known: how far the book's Chapter 2 follows this story. Thompson's précis of the book (2025, paywalled) cites Chang.

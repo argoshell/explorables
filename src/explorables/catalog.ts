@@ -28,6 +28,11 @@ export const explorables: Explorable[] = [
     subtitle: 'Galileo\'s law describes a slope that nobody has ever seen. So what is it about?',
     load: () => import('./frictionless-slope/FrictionlessSlope').then((m) => m.FrictionlessSlope),
   },
+  {
+    id: 'three-thermometers', title: 'Three thermometers', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'In the same tub they read 50, 44 and 26. Which one is right?',
+    load: () => import('./three-thermometers/ThreeThermometers').then((m) => m.ThreeThermometers),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

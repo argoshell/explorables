@@ -27,3 +27,8 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached, the ball timed by hand (keyboard; mouse on desktop only), early
   release, the blind-spot figure with and without taps, a shared sandbox link opening at the sandbox. No console errors.
 - Not tested: whether a real eye loses the dot at the distance given (only the geometry is), and holding the water button by touch on a real phone.
+
+## `three-thermometers`, 2026-12-23
+
+- 15 tests of the page's claims: 26 at 50 for water, the fall near freezing, the mixture's heat balance, Regnault's spreads, and every goal reachable.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached, a shared sandbox link opening at the sandbox. No console errors.
