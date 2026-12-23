@@ -147,17 +147,15 @@ Built to the plan below. Choices, not yet reviewed:
 - Who does what in the list of living things is our judgment. By the five tests, a dry seed and a virus come out the same.
 - Read in abstract only: Pearson (1993). Lee and others (1994): title and record only.
 
-## Page 6, built 2026-12-23 as `what-stays`
+## Page 7, built 2026-12-23 as `catch-a-ball`
 
 Built to the plan below. Choices, not yet reviewed:
 
-- The dish is Gray and Scott's reaction at settings where spots divide (feed 0.0367, loss 0.0649), 96 squares across. A round spot left alone doesn't
-  divide; a cut one heals and then does. We found that while building, and it became the prediction question.
-- The authors' text on life is thin. The page says that the dish and the argument around it are ours, and that they might make the case differently.
-- Autopoiesis is told briefly, from an encyclopedia; the 1974 paper is further reading, not read. Thompson has written on it in *Mind in Life* (2007),
-  not read either and not cited.
-- Who does what in the list of living things is our judgment. By the five tests, a dry seed and a virus come out the same.
-- Read in abstract only: Pearson (1993). Lee and others (1994): title and record only.
+- The authors' text here is one interview answer each from Thompson and Frank. The ball is our example: Chapman's rule (1968), tested by Fink, Foo and
+  Warren (2009), who changed the ball's flight in virtual reality and found that people don't run to a predicted landing place.
+- The objection "a slogan isn't a theory" is ours: without the word "hallucination", the predicting brain need not defeat itself.
+- The bumps and dents are an old demonstration; Ramachandran (1988) is further reading, not read. The fog numbers are ours.
+- Read in abstract: Chapman, McBeath, Clark; Fink and others in abstract and introduction.
 
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 

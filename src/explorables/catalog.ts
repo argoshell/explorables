@@ -53,6 +53,11 @@ export const explorables: Explorable[] = [
     subtitle: 'A spot in a dish heals, divides, and keeps none of its matter. So what is it?',
     load: () => import('./what-stays/WhatStays').then((m) => m.WhatStays),
   },
+  {
+    id: 'catch-a-ball', title: 'How to catch a ball', draft: true, source: 'after Frank, Gleiser and Thompson',
+    subtitle: 'Is the world you see a model in your brain? Try catching something without one.',
+    load: () => import('./catch-a-ball/CatchABall').then((m) => m.CatchABall),
+  },
   ...(import.meta.env.DEV || import.meta.env.MODE === 'example' ? [example] : []),
 ];
 

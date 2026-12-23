@@ -56,14 +56,15 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 
 ## `what-stays`, 2026-12-23
 
-- 6 tests: a spot left alone stays one; cut, it heals, then there are two, then four; its first matter is gone at the same size; without food it dies;
-  stirring keeps every amount and nothing comes back; and what the lists can and can't tell apart.
-- By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared dish opens at the sandbox. No console errors.
-
-## `what-stays`, 2026-12-23
-
 - 7 tests: a spot left alone stays one; cut, it heals, then there are two, then four; its first matter is gone at the same size; without food it dies;
   stirring keeps every amount and nothing comes back; and what the lists can and can't tell apart.
 - By script, at 1280 px and on an emulated phone in dark mode: every goal reached; a shared dish opens at the sandbox. No console errors.
 - The first version grew its spots when the page opened, and the check found a freeze of 155 ms. The settled spot is now stored as a profile and
   stamped in; a test compares it with one grown from a drop.
+
+## `catch-a-ball`, 2026-12-23
+
+- 11 tests: the best mix of expectation and sight against a direct search, the image that rises steadily for a fielder in the right place, watching
+  in still air and in wind, a ball out of sight, a wind too strong to outrun, and 4,368 still-air hits in which watching never does worse.
+- By script, at 1280 px and on an emulated phone in dark mode: every goal reached, with balls caught by pressing the buttons from what the bar shows
+  and nothing else; a shared hit opens at the sandbox. No console errors.
