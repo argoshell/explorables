@@ -1,6 +1,8 @@
 # Decisions
 
 ## Decided by Jason
+- 2026-12-24, on page 2: the sandbox at the end is "less compelling ... Maybe the formula doesn't hit as well in this case?" Cut ("Yea, cut it"), and the page now ends on its question. What
+  it showed about the choice of marks is a fold-out in section 3. A sandbox is no longer required on every page. The other endings are to be reviewed for the same fault.
 - 2026-12-23, on the series: the closing question of page 2 was awkward; label the different views so that they are the same across the pages; and link each page to the
   next at its end. So the same three voices now answer on every page: Found, Made and Lived (`src/explorables/blind-spot-voices.ts`), explained on the series' page. The names are
   ours. New answers were written for page 1 (Lived) and page 8 (Made), and five others reworded; page 1's "a limit that real slopes approach" became part of Lived, and page 8's

@@ -97,3 +97,7 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 
 - Tests: every page of the series has one closing question in the three voices (the type asks for all three), and the best marks on page 2 are 12 and 84.
 - In a browser: all 27 answers open; each page's last link leads to the top of the next one, and the ninth goes back to the series; page 2's new goal reached at 12 and 84.
+
+## Page 2 without its sandbox, 2026-12-24
+
+- The numbers in the new fold-out (45 and 55, 12 and 84) keep their tests. An old link with sandbox settings in it opens the page at the top.

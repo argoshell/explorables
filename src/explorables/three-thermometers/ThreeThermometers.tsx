@@ -1,12 +1,10 @@
 // The Blind Spot, part 2: how temperature was made out of hot and cold, and whether it replaced them. Plan and choices:
 // docs/blind-spot.md.
 
-import { useEffect } from 'react';
 import { Article, Section } from '../../ui/Article';
 import { Sources, type Work } from '../../ui/Sources';
 import { Aside, Predict, WhenNear } from '../../ui/widgets';
-import { Agree, Mixtures, Sandbox, Stand, Touch } from './Climb';
-import { sharedSettings } from './settings';
+import { Agree, Mixtures, Stand, Touch } from './Climb';
 import { MakeOne, NearIce, SameTub, TwoHands } from './Tubes';
 
 const SECTIONS = [
@@ -16,7 +14,6 @@ const SECTIONS = [
   { id: 'climb', title: 'Climb anyway' },
   { id: 'swap', title: 'Kick away the ladder' },
   { id: 'test', title: 'Is it a mistake?' },
-  { id: 'sandbox', title: 'Your own marks' },
 ];
 
 const WORKS: Work[] = [
@@ -47,8 +44,6 @@ const RUNGS = [
 ];
 
 export function ThreeThermometers() {
-  // A link with settings in it is to the sandbox
-  useEffect(() => { if (sharedSettings()) document.getElementById('sandbox')?.scrollIntoView({ block: 'start' }); }, []);
   return (
     <Article id="three-thermometers" sections={SECTIONS}>
       <p className="xp-lede">Put three thermometers in one tub of warm water: one filled with mercury, one with alcohol, one with water. They read 50, 44 and 26. Which one is right? And how
@@ -90,6 +85,10 @@ export function ThreeThermometers() {
         <WhenNear minHeight={330}><NearIce /></WhenNear>
         <p>It goes <i>down</i> as the tub warms, and later gives the same number for two tubs that a hand can tell apart. That rules it out, at least near freezing. And it was a
           hand, the instrument we had just given up on, that caught it.</p>
+        <Aside title="Would other marks help?">
+          <p>Nothing forced anyone to use ice and boiling water. Mark the three in two tubs that are closer together, at 45 and 55 on the mercury, and they agree almost perfectly between the marks. But elsewhere they come apart by as much as 25 degrees.
+            To keep the worst disagreement in any tub as small as possible, mark them near 12 and 84. That halves it, from 24 degrees to 12, and no pair of marks does better. The liquids really do swell in different ways.</p>
+        </Aside>
         <Aside title="Where the readings come from">
           <p>The three readings are from a table in Hasok Chang's history of thermometers (2004), as copied in lecture notes by Jonathan Bain. We calculate the water thermometer from the
             density of water (Kell, 1975) in a glass tube that also expands a little. It comes within about a degree of the table. The alcohol curve is drawn to fit the table's 44, and is within about a
@@ -169,17 +168,6 @@ export function ThreeThermometers() {
         <Stand />
         <p>In <a href="#/blind-spot/frictionless-slope">the frictionless slope</a>, the ideal was known, and every run fell short of it. Here nobody ever held the right answer up against the
           thermometers. Does that make you more inclined to think that temperature was found, or that it was made? Or is that the wrong choice to offer?</p>
-      </Section>
-
-      <Section id="sandbox" n={7} title="Your own marks">
-        <p>Nothing forced anyone to use ice and boiling water. Mark the three thermometers in two other tubs, and see where they agree. Can you make them agree everywhere?</p>
-        <WhenNear minHeight={460}><Sandbox /></WhenNear>
-        <Aside title="Is there a best pair of marks?">
-          <p>It depends on what you want. Move the marks together, say to 45 and 55, and the three agree almost perfectly between them. But that is a small part of the range, and in the other tubs they come apart by as much as 25 degrees.
-            If you want the smallest disagreement anywhere from ice to boiling, the best marks are at about 12 and 84. That cuts the worst of it in half, from 24 degrees to 12. No pair of marks gets rid of it, because the liquids really do swell in different
-            ways.</p>
-          <p>So even "best" has to be decided by somebody. The marks can't tell you whether to care about the middle or about the ends.</p>
-        </Aside>
         <Sources works={WORKS} more={MORE}>
           <p>The authors' argument is taken from the published excerpt and the interview, where temperature is a brief example. We haven't read the rest of the book, and don't know how
             closely its own chapter on abstraction follows this story. We haven't read Chang's book either: its tables and the quotation from Dalton come from Bain's lecture notes. De Luc's readings

@@ -33,7 +33,7 @@ Page structure:
 3. `Predict` before every result that isn't obvious.
 4. `Goal`: small puzzles the figure checks. Every goal must be reachable, and a test or browser script must reach it.
 5. Climb the ladder: a live trace, the whole run, then the family of runs.
-6. End with a sandbox, the big-picture result and the sources.
+6. End with the big-picture result and the sources, and a sandbox only if something is left worth playing with (`docs/explorables.md`).
 
 ## 4. Before you call it done
 

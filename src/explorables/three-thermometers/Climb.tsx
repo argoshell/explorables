@@ -1,16 +1,15 @@
-// Finding a better thermometer without already having one: De Luc's mixtures and Regnault's comparisons. Then metal and wood, the open
-// question, and the sandbox.
+// Finding a better thermometer without already having one: De Luc's mixtures and Regnault's comparisons. Then metal and wood, and the
+// open question.
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { BlindSpotQuestion, type Voices } from '../BlindSpotQuestion';
 import { Key, Plot } from '../../ui/SmallPlot';
 import { useTheme } from '../../ui/theme';
-import { hashFor, writeHash } from '../../ui/urlState';
 import { Figure, Goal, Scrub } from '../../ui/widgets';
 import {
-  closest, deLuc100, DE_LUC, difference, GLASSES, HAND, LIQUIDS, mixture, OTHER_GAS, readingBetween, strays, THIN_AIR, touch, type Liquid,
+  closest, deLuc100, DE_LUC, difference, GLASSES, HAND, mixture, OTHER_GAS, THIN_AIR, touch
 } from './model';
-import { airColor, liquidColor, PAGE, sharedSettings, type Box } from './settings';
+import { airColor, liquidColor } from './settings';
 
 export function Mixtures() {
   const theme = useTheme(), color = liquidColor(theme);
@@ -140,42 +139,3 @@ const VIEWS: Voices = {
     hard: 'The scale goes where no hand can, and it overruled the hands about the middle bowl. How can feeling be the basis of something that corrects it?' },
 };
 export const Stand = () => <BlindSpotQuestion question="So what is temperature?" views={VIEWS} />;
-
-export function Sandbox() {
-  const theme = useTheme(), color = liquidColor(theme);
-  const [box, setBox] = useState<Box>(() => sharedSettings() ?? { lo: 0, hi: 100, trust: 'mercury' });
-  const [copied, setCopied] = useState(false);
-  const touched = useRef(false);
-  const set = (b: Partial<Box>) => { touched.current = true; setCopied(false); setBox((o) => ({ ...o, ...b })); };
-  useEffect(() => (touched.current ? writeHash(PAGE, box) : undefined), [box]);
-  const at = (l: Liquid, T: number) => readingBetween(l, T, box.lo, box.hi);
-  const tubs = Array.from({ length: 101 }, (_, i) => i), xs = tubs.map((T) => at(box.trust, T));
-  const gaps = LIQUIDS.map((l) => tubs.map((T): [number, number] => [at(box.trust, T), at(l, T) - at(box.trust, T)]));
-  const all = gaps.flat().map((g) => g[1]), lo = Math.min(-5, ...all), hi = Math.max(5, ...all), pad = (hi - lo) * 0.05;
-  const far = strays(box.trust, box.lo, box.hi);
-  const share = () => {
-    const url = `${location.href.split('#')[0]}${hashFor(PAGE, box)}`;
-    void navigator.clipboard?.writeText(url).then(() => setCopied(true), () => {});
-  };
-  return (
-    <>
-    <Figure caption={<>Mark all three in one tub at <Scrub label="lower mark" value={box.lo} onChange={(v) => set({ lo: v })} min={0} max={45} step={1} /> and another
-      at <Scrub label="upper mark" value={box.hi} onChange={(v) => set({ hi: v })} min={55} max={100} step={1} />, on today's scale. Between the marks, they stray from
-      the {box.trust} by up to <b className="num">{far.between.toFixed(1)}</b> degrees. Over all the tubs from ice to boiling, by up to <b className="num">{far.anywhere.toFixed(1)}</b>.</>}>
-      <h3 className="xp-panel-title">How far each strays from the {box.trust}</h3>
-      <Plot height={260} xr={[Math.min(...xs), Math.max(...xs)]} yr={[lo - pad, hi + pad]} xLabel={`what the ${box.trust} reads`} yLabel="difference (degrees)" label={`Differences from the ${box.trust} thermometer`} deps={[box]}
-        draw={({ ctx, line, x, y }) => {
-          for (const m of [box.lo, box.hi]) { ctx.strokeStyle = theme.axis; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x(m), y(lo - pad)); ctx.lineTo(x(m), y(hi + pad)); ctx.stroke(); ctx.setLineDash([]); }
-          LIQUIDS.forEach((l, i) => line(gaps[i], color[l], { width: l === box.trust ? 3.5 : 2 }));
-        }} />
-      <Key items={LIQUIDS.map((l) => ({ label: l, color: color[l], line: true }))} />
-      <div className="xp-controls">
-        <span>Trust the</span>
-        {LIQUIDS.map((l) => <button key={l} className="btn small" aria-pressed={box.trust === l} onClick={() => set({ trust: l })}>{l}</button>)}
-        <button className="btn" onClick={share}>{copied ? 'Link copied' : 'Copy a link to this'}</button>
-      </div>
-    </Figure>
-    <Goal done={box.trust === 'mercury' && far.anywhere < 13} hint="Very close marks don't do it. Try moving each a little way in from the end.">Trusting the mercury, choose marks that keep the others within 13 degrees of it in every tub.</Goal>
-    </>
-  );
-}

@@ -37,7 +37,8 @@ Principles and rules for every page on this site, carried over on 2026-12-22 fro
 - **Asides** (`Aside`) hold depth (numerics, hints, side conditions) so the main line stays short.
 - **Show how it is known.** Where a page shows a computed result, explain which parts come from simulation and which
   from analysis, and let the reader see one checked against the other.
-- **Sandbox last**, with the reader's settings in the URL (`writeHash` in `src/ui/urlState.ts`) so it can be shared.
+- **A sandbox only if something is left worth playing with**, and then last. It must not hand the reader what the page says nobody has, repeat an earlier figure with more
+  numbers, or ask what it can't answer. Otherwise end on the question. Give it the reader's settings in the URL (`writeHash` in `src/ui/urlState.ts`) so it can be shared.
 - Colors of symbols in equations match the figures.
 
 ## Layout rules (permanent)

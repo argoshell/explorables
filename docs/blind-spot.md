@@ -89,7 +89,7 @@ without a thermometer you already trust?
 6. **Test it.** (a) The thermometer showed that one bowl fooled two hands. Doesn't that put it above experience? Or did we trust it only because
    people looking at it agreed? (b) Gases agree with each other. Have they found something, or did we choose what agrees? (c) Was the hand wrong
    at all? A spoon and a wooden board in one room feel different because heat leaves the hand at different rates: maybe it answers another question.
-7. **Sandbox.** Choose liquids, fixed points and the tub; share the setup.
+7. **Sandbox.** Choose liquids, fixed points and the tub; share the setup. (Built, then cut on 2026-12-24: it set the marks on today's scale, which the page says nobody had.)
 
 What it adds to page 1: there the ideal was known and the runs fell short of it. Here nobody has the right answer to compare with.
 
@@ -178,6 +178,18 @@ Built to the plan below. Choices, not yet reviewed:
 - The page ends with a short look back at the nine pages, and says that the question is left with the reader.
 - Sources: the ozone report was read in part. Hilborn, Walters and Maguire are known from search summaries of their abstracts, Larkin from what others say of it, and the cod
   story from Wikipedia, which the page says. Someone with access should check the four papers.
+
+## Review of the last figures, 2026-12-24 (waiting for Jason)
+
+After page 2's sandbox was cut, the others were read for the same fault. Nothing here is changed yet.
+
+- **Cut: 7 (your own hit).** It asks for a ball that working it out will catch and watching won't. There is none, and only a fold-out says so.
+- **Cut: 3 (your own trip).** The twins again, with an age and a length added.
+- **Cut: 5 (your own world).** The reader sets the world's true size, on a page about never having that. It repeats "Every world that fits" with one more number.
+- **Cut, keep the question: 9 (your own rule).** "A share" already has both numbers. Its question becomes a goal there: with a count 50% too high, catch more than 7 a year and lose no sea (10% does it).
+- **Remake: 1 (your own slope).** It asks whether the dots alone can tell a rough board from a shaky hand, with both numbers in the caption. Hide them and let the reader guess.
+- **Cut: 4 (your own two paths).** Mostly the detector figure again; its question, how many electrons before you would bet, is never asked for or answered.
+- **Keep: 6 (your own dish)**, which has stripes and mazes found nowhere else on the page, and **8 (catch the swap)**, a puzzle with one answer that carries the argument on.
 
 ## Plan for pages 4 to 9 (2026-12-23, ours; Jason reviews the pages once they are up)
 
