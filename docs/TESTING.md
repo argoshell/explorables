@@ -98,6 +98,13 @@ Still by hand: reaching each goal in a browser, dark mode, and looking at the sc
 - Tests: every page of the series has one closing question in the three voices (the type asks for all three), and the best marks on page 2 are 12 and 84.
 - In a browser: all 27 answers open; each page's last link leads to the top of the next one, and the ninth goes back to the series; page 2's new goal reached at 12 and 84.
 
+## Page 3's section on measuring, 2026-12-24
+
+- Tests: no clock's reading depends on the speed of the whole world; the sundial and the hour hand turn as real ones do.
+- By script, at 1000 px and on an emulated phone in dark mode: all four clocks read, both goals reached, the lamp goes out in half the time at double speed.
+- Known and left: slowed down four times, `what-stays` and `one-number` now and then report a task of 50 to 76 ms while scrolling. The version published before this
+  section did it too (2 of 8 page runs), so it isn't new. The cause hasn't been looked for. At normal speed nothing is reported.
+
 ## Page 2 without its sandbox, 2026-12-24
 
 - The numbers in the new fold-out (45 and 55, 12 and 84) keep their tests. An old link with sandbox settings in it opens the page at the top.

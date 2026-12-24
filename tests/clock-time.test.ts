@@ -1,7 +1,7 @@
 // What the clock-time page claims.
 
 import { describe, expect, it } from 'vitest';
-import { balls, FILM, FLASH, FLIGHTS, gamma, hertz, place, shareLeft, timeFor, travelYears, TRIP } from '../src/explorables/clock-time/model';
+import { balls, CLOCKS, type ClockId, FILM, FLASH, FLIGHTS, gamma, hertz, LAMP, place, reads, shareLeft, timeFor, travelYears, TRIP } from '../src/explorables/clock-time/model';
 
 describe('relativity', () => {
   it('two flashes at once at home come in either order for travelers, and the flash ahead comes first', () => {
@@ -28,6 +28,18 @@ describe('relativity', () => {
       expect(Math.abs(f.measured - f.predicted)).toBeLessThan(Math.hypot(f.predictedSd, f.measuredSd));
       expect(Math.abs(f.measured)).toBeGreaterThan(5 * f.measuredSd);
     }
+  });
+});
+
+describe('reading a clock', () => {
+  const ids = Object.keys(CLOCKS) as ClockId[];
+  it('no clock can tell how fast the whole world is running', () => {
+    for (const id of ids) for (const speed of [0.5, 1, 1.5, 2, 3, 4]) expect(reads(id, speed)).toBeCloseTo(reads(id, 1), 9);
+  });
+  it('two hours are two centimeters an hour of candle, and turn a dial as the sun and an hour hand do', () => {
+    expect(reads('candle', 1)).toBe(4);
+    expect(reads('sundial', 1)).toBeCloseTo((360 / 24) * LAMP, 9);
+    expect(reads('clock', 1)).toBeCloseTo((360 / 12) * LAMP, 9);
   });
 });
 

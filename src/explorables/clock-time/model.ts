@@ -28,6 +28,24 @@ export const FLIGHTS = [
 export const TUNE = [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62];
 export const hertz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 
+// ---- what a clock gives you to read
+
+/** How much each clock changes in an hour, and what it is that changes. The candle and the water are ordinary-sized ones of ours; a dial's shadow turns 15 degrees an hour, an hour hand 30. */
+export const CLOCKS = {
+  candle: { short: 'Candle', name: 'a candle', perHour: 2, unit: 'centimeters', of: 'of candle' },
+  water: { short: 'Water', name: 'water dripping into a glass', perHour: 3, unit: 'centimeters', of: 'of water' },
+  sundial: { short: 'Sundial', name: 'a sundial', perHour: 15, unit: 'degrees', of: 'of shadow' },
+  clock: { short: 'Clock', name: 'a clock with hands', perHour: 30, unit: 'degrees', of: 'of hour hand' },
+};
+export type ClockId = keyof typeof CLOCKS;
+
+/** The lamp is on for this many hours, shown in this many seconds. */
+export const LAMP = 2;
+export const LAMP_SHOWN = 6;
+
+/** What the clock reads when the lamp goes out, in a world where everything runs `speed` times as fast. */
+export const reads = (id: ClockId, speed: number) => CLOCKS[id].perHour * speed * (LAMP / speed);
+
 // ---- the film
 
 export interface Ball { x: number; y: number; vx: number; vy: number }

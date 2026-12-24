@@ -113,6 +113,9 @@ two flashes and two twins, the authors' swap, then the test: the 1971 clock flig
 - Read: the essay, Thompson's essay of 2024, Bergson's *Time and Free Will* in part, the Stanford entry on Bergson, and the abstracts of both Hafele
   and Keating papers, which give the numbers.
 - Not read: *Duration and Simultaneity*, the book's chapter, Canales (2015).
+- Section 3, "Try to measure it", added 2026-12-24 at Jason's request: "replacing time with space in some fashion, you try to measure time and its actually space". From Bergson, *Time and Free
+  Will*, chapter 2 (a clock shows one position at a time; sixty swings pictured at once are sixty points on a line) and chapter 3 (a spirit doubles every speed, and no equation changes). The
+  lamp, the four clocks and the critic's reply are ours. Jason may reread the book's chapter; if it has its own example, prefer that.
 - The film and its lesson (an arrow isn't a passing) are ours, and so is the critics' last word after it.
 
 ## Page 4, built 2026-12-23 as `before-you-look`
@@ -179,7 +182,7 @@ Built to the plan below. Choices, not yet reviewed:
 - Sources: the ozone report was read in part. Hilborn, Walters and Maguire are known from search summaries of their abstracts, Larkin from what others say of it, and the cod
   story from Wikipedia, which the page says. Someone with access should check the four papers.
 
-## Review of the last figures, 2026-12-24 (waiting for Jason)
+## Review of the last figures, 2026-12-24 (Jason, 2026-12-24: wait for now)
 
 After page 2's sandbox was cut, the others were read for the same fault. Nothing here is changed yet.
 

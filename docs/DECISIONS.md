@@ -1,6 +1,7 @@
 # Decisions
 
 ## Decided by Jason
+- 2026-12-24, on page 3: it was missing the swap of time for space. Now its own section after the tune, with two figures. The changes to the other pages' last figures wait.
 - 2026-12-24, on page 2: the sandbox at the end is "less compelling ... Maybe the formula doesn't hit as well in this case?" Cut ("Yea, cut it"), and the page now ends on its question. What
   it showed about the choice of marks is a fold-out in section 3. A sandbox is no longer required on every page. The other endings are to be reviewed for the same fault.
 - 2026-12-23, on the series: the closing question of page 2 was awkward; label the different views so that they are the same across the pages; and link each page to the
